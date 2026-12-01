@@ -1,0 +1,4075 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="artifact-type" content="narrative">
+<meta name="design-style" content="sticker">
+<title>Weather Adventure — Interactive English Learning World</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+<style>
+:root {
+  color-scheme: light;
+
+  /* Style: Sticker — Page and surfaces */
+  --background: #fef7ff;
+  --surface-container-low: #ffffff;
+  --surface-container: #f8eef8;
+  --surface-container-high: #f2e8f2;
+
+  /* Ink */
+  --on-surface: #2e1a28;
+  --on-surface-variant: #604868;
+
+  /* Rules */
+  --outline: #907898;
+  --outline-variant: #dcc8e0;
+
+  /* Accents */
+  --primary: #c2207f;
+  --on-primary: #ffffff;
+  --primary-container: #f080c0;
+  --on-primary-container: #2e1a28;
+  --secondary: #7c52aa;
+  --on-secondary: #ffffff;
+  --tertiary: #0096cc;
+  --on-tertiary: #ffffff;
+  --error: #c53030;
+  --on-error: #ffffff;
+
+  /* Data series */
+  --data-1: #c2207f;
+  --data-2: #7c52aa;
+  --data-3: #0096cc;
+  --data-4: #d96a00;
+  --data-context: #c8b8d0;
+
+  /* Semantic tokens */
+  --positive: #1f8a5b;
+  --positive-container: #d8f5e6;
+  --warning: #d96a00;
+  --warning-container: #fff0d6;
+  --error-container: #fde4e4;
+  --focus: #c2207f;
+
+  /* Storybook & Weather Illustration Tokens */
+  --sky-day-top: #7dd3fc;
+  --sky-day-bottom: #e0f2fe;
+  --sky-storm-top: #4b3d6e;
+  --sky-storm-bottom: #8e7cb5;
+  --sky-sunset-top: #f9a8d4;
+  --sky-sunset-bottom: #fef08a;
+  --sky-snow-top: #bae6fd;
+  --sky-snow-bottom: #f0f9ff;
+  --sun-gold: #fbbf24;
+  --sun-glow: #fde68a;
+  --sun-orange: #f97316;
+  --cloud-white: #ffffff;
+  --cloud-gray: #cbd5e1;
+  --cloud-dark: #64748b;
+  --rain-blue: #38bdf8;
+  --leaf-green: #22c55e;
+  --leaf-dark: #15803d;
+  --meadow-green: #86efac;
+  --meadow-dark: #4ade80;
+  --trunk-brown: #92400e;
+  --bear-fur: #b4693e;
+  --bear-snout: #f5d0a9;
+  --rabbit-fur: #fff8f0;
+  --rabbit-ear: #f9a8d4;
+  --cloth-red: #ef4444;
+  --cloth-yellow: #facc15;
+  --cloth-blue: #3b82f6;
+  --cloth-purple: #8b5cf6;
+  --cloth-teal: #14b8a6;
+  --cloth-orange: #fb923c;
+  --rainbow-1: #ef4444;
+  --rainbow-2: #f97316;
+  --rainbow-3: #eab308;
+  --rainbow-4: #22c55e;
+  --rainbow-5: #3b82f6;
+  --rainbow-6: #8b5cf6;
+
+  /* Fonts */
+  --font-headline: 'DM Sans', sans-serif;
+  --font-body: 'DM Sans', sans-serif;
+  --font-label: 'DM Sans', sans-serif;
+
+  /* Shape */
+  --rounded: 1rem;
+  --rounded-lg: 2rem;
+  --rounded-full: 9999px;
+
+  /* Style effects */
+  --shadow-pink: 0 4px 16px rgb(194 32 127 / 0.18);
+  --shadow-pink-deep: 0 10px 28px rgb(194 32 127 / 0.30);
+  --shadow-grape: 0 4px 16px rgb(124 82 170 / 0.18);
+  --shadow-sky: 0 4px 16px rgb(0 150 204 / 0.18);
+  --shadow-gold: 0 4px 16px rgb(217 106 0 / 0.20);
+  --pop-scale: scale(1.03);
+  --lift: translateY(-4px);
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* Type scale (Narrative) */
+  --display-size: clamp(2.25rem, 1.5rem + 3vw, 3.75rem);
+  --headline-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.375rem);
+  --subhead-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.45rem);
+  --body-size: clamp(1rem, 0.96rem + 0.25vw, 1.125rem);
+  --label-size: clamp(0.75rem, 0.72rem + 0.15vw, 0.8125rem);
+
+  /* Spacing scale */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 4rem;
+  --space-3xl: 6rem;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+}
+
+/* Base reset */
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  overflow-x: clip;
+  margin: 0;
+  padding: 0;
+  background-color: var(--background);
+  color: var(--on-surface);
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+header { position: static !important; }
+button, input, select { font-family: inherit; }
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* App Shell */
+.app-shell {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: var(--space-md) var(--space-lg) var(--space-2xl);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+/* Top Navigation Header */
+.top-bar {
+  background: var(--surface-container-low);
+  border-radius: var(--rounded-lg);
+  box-shadow: var(--shadow-pink);
+  padding: var(--space-md) var(--space-lg);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+
+.brand-group {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+}
+
+.brand-title {
+  font-family: var(--font-headline);
+  font-weight: 900;
+  font-size: 1.25rem;
+  letter-spacing: -0.02em;
+  color: var(--on-surface);
+  margin: 0;
+}
+.brand-title em {
+  font-style: normal;
+  color: var(--primary);
+}
+
+.controls-group {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+}
+
+/* Segmented Control (Kindergarten vs Elementary) */
+.segmented {
+  display: inline-flex;
+  background: var(--surface-container-high);
+  padding: var(--space-xs);
+  border-radius: var(--rounded-full);
+  gap: var(--space-xs);
+}
+.seg-btn {
+  border: 0;
+  background: transparent;
+  color: var(--on-surface-variant);
+  font-weight: 700;
+  font-size: var(--label-size);
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--rounded-full);
+  cursor: pointer;
+  min-height: 44px;
+  transition: transform var(--dur-short) var(--ease-bounce), background-color var(--dur-short) var(--ease-out);
+}
+.seg-btn.is-active {
+  background: var(--primary);
+  color: var(--on-primary);
+  box-shadow: var(--shadow-pink);
+}
+
+/* Buttons & Badges */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  border: 0;
+  border-radius: var(--rounded-full);
+  padding: var(--space-sm) var(--space-lg);
+  min-height: 44px;
+  min-width: 44px;
+  font-weight: 700;
+  font-size: var(--body-size);
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform var(--dur-short) var(--ease-bounce), box-shadow var(--dur-short) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+  user-select: none;
+}
+.btn:hover:not(:disabled) { transform: var(--pop-scale); }
+.btn:active:not(:disabled) { transform: scale(0.97); }
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: var(--on-primary);
+  box-shadow: var(--shadow-pink);
+}
+.btn-primary:hover:not(:disabled) { box-shadow: var(--shadow-pink-deep); }
+
+.btn-secondary {
+  background: var(--secondary);
+  color: var(--on-secondary);
+  box-shadow: var(--shadow-grape);
+}
+
+.btn-soft {
+  background: var(--surface-container);
+  color: var(--on-surface);
+  border: 2px solid var(--outline-variant);
+}
+.btn-soft:hover:not(:disabled) {
+  background: var(--surface-container-high);
+}
+
+.btn-positive {
+  background: var(--positive);
+  color: var(--on-primary);
+  box-shadow: var(--shadow-sky);
+}
+
+.btn-icon {
+  padding: var(--space-sm) var(--space-md);
+}
+
+.star-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  background: var(--warning-container);
+  color: var(--on-surface);
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--rounded-full);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  min-height: 44px;
+  box-shadow: var(--shadow-gold);
+}
+
+.page-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--rounded-full);
+  font-weight: 700;
+  font-size: var(--label-size);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* Stage Progress Track */
+.progress-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+.progress-track {
+  width: 100%;
+  height: 12px;
+  background: var(--surface-container-high);
+  border-radius: var(--rounded-full);
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: var(--tertiary);
+  border-radius: var(--rounded-full);
+  transition: width var(--dur-long) var(--ease-out);
+}
+
+/* Stage Map Drawer */
+.stage-map-panel {
+  background: var(--surface-container-low);
+  border-radius: var(--rounded-lg);
+  box-shadow: var(--shadow-grape);
+  padding: var(--space-lg);
+  display: none;
+}
+.stage-map-panel.is-open {
+  display: block;
+}
+.stage-map-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+  gap: var(--space-sm);
+  margin-top: var(--space-md);
+}
+.map-node {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--rounded);
+  border: 2px solid var(--outline-variant);
+  background: var(--surface-container);
+  color: var(--on-surface);
+  font-weight: 700;
+  font-size: 0.9rem;
+  text-align: left;
+  cursor: pointer;
+  min-height: 48px;
+  transition: transform var(--dur-short) var(--ease-bounce), background-color var(--dur-micro) var(--ease-out);
+}
+.map-node:hover { transform: var(--pop-scale); }
+.map-node.is-current {
+  background: var(--primary);
+  color: var(--on-primary);
+  border-color: var(--primary);
+}
+.map-node.is-done:not(.is-current) {
+  background: var(--positive-container);
+  border-color: var(--positive);
+}
+.map-num {
+  width: 28px;
+  height: 28px;
+  border-radius: var(--rounded-full);
+  background: var(--surface-container-low);
+  color: var(--on-surface);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--label-size);
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+/* Main Stage Canvas */
+.stage-card {
+  background: var(--surface-container-low);
+  border-radius: var(--rounded-lg);
+  box-shadow: var(--shadow-pink);
+  padding: var(--space-xl);
+  min-height: 520px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  animation: stageEnter var(--dur-long) var(--ease-out);
+}
+
+@keyframes stageEnter {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.stage-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+.kicker {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--secondary);
+  margin: 0 0 var(--space-xs) 0;
+}
+.stage-headline {
+  font-family: var(--font-headline);
+  font-weight: 900;
+  font-size: var(--headline-size);
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+  margin: 0;
+  color: var(--on-surface);
+}
+.stage-headline em {
+  font-style: normal;
+  color: var(--primary);
+}
+.display-headline {
+  font-family: var(--font-headline);
+  font-weight: 900;
+  font-size: var(--display-size);
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  margin: 0;
+}
+.display-headline em {
+  font-style: normal;
+  color: var(--primary);
+}
+.stage-lead {
+  color: var(--on-surface-variant);
+  max-width: 65ch;
+  margin: var(--space-xs) 0 0 0;
+  font-size: var(--subhead-size);
+}
+
+/* Bottom Page-by-Page Navigation Bar */
+.pager-bar {
+  background: var(--surface-container-low);
+  border-radius: var(--rounded-lg);
+  box-shadow: var(--shadow-grape);
+  padding: var(--space-md) var(--space-lg);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+.pager-center {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.dot-strip {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.page-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: var(--rounded-full);
+  border: 0;
+  background: var(--surface-container-high);
+  cursor: pointer;
+  padding: 0;
+  transition: transform var(--dur-short) var(--ease-bounce), background-color var(--dur-micro) var(--ease-out);
+}
+.page-dot.is-active {
+  background: var(--primary);
+  transform: scale(1.35);
+}
+.page-dot.is-done:not(.is-active) {
+  background: var(--tertiary);
+}
+
+/* Cards & Grids */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: var(--space-lg);
+}
+.card-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+  gap: var(--space-lg);
+}
+
+.sticker-card {
+  background: var(--surface-container-low);
+  border-radius: var(--rounded);
+  box-shadow: var(--shadow-pink);
+  padding: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--space-sm);
+  border: 3px solid transparent;
+  transition: transform var(--dur-short) var(--ease-bounce), box-shadow var(--dur-short) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+}
+.sticker-card:nth-child(3n+2) { box-shadow: var(--shadow-sky); }
+.sticker-card:nth-child(3n+3) { box-shadow: var(--shadow-grape); }
+.sticker-card.is-clickable { cursor: pointer; }
+.sticker-card.is-clickable:hover { transform: var(--lift); }
+.sticker-card.is-selected {
+  border-color: var(--primary);
+  background: var(--surface-container);
+}
+.sticker-card.is-correct {
+  border-color: var(--positive);
+  background: var(--positive-container);
+}
+.sticker-card.is-wrong {
+  border-color: var(--error);
+  background: var(--error-container);
+  animation: gentleShake 340ms ease-in-out;
+}
+
+@keyframes gentleShake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  75% { transform: translateX(6px); }
+}
+
+/* Feedback Banner */
+.feedback-banner {
+  border-radius: var(--rounded);
+  padding: var(--space-md) var(--space-lg);
+  font-weight: 700;
+  font-size: var(--subhead-size);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  flex-wrap: wrap;
+  min-height: 60px;
+}
+.feedback-banner.is-neutral {
+  background: var(--surface-container);
+  color: var(--on-surface);
+}
+.feedback-banner.is-success {
+  background: var(--positive-container);
+  color: var(--on-surface);
+}
+.feedback-banner.is-tryagain {
+  background: var(--warning-container);
+  color: var(--on-surface);
+}
+
+/* Welcome Landscape */
+.welcome-hero {
+  background: linear-gradient(180deg, var(--sky-day-top) 0%, var(--sky-day-bottom) 68%, var(--meadow-green) 68%, var(--meadow-dark) 100%);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-xl);
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: var(--space-xl);
+  align-items: center;
+  min-height: 360px;
+}
+.welcome-copy {
+  background: var(--surface-container-low);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-xl);
+  box-shadow: var(--shadow-pink-deep);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  align-items: flex-start;
+  z-index: 2;
+}
+.welcome-scene {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-md);
+  z-index: 2;
+}
+.character-stage-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: var(--space-md);
+}
+.speech-bubble {
+  background: var(--surface-container-low);
+  color: var(--on-surface);
+  padding: var(--space-md) var(--space-lg);
+  border-radius: var(--rounded);
+  box-shadow: var(--shadow-grape);
+  font-weight: 700;
+  text-align: center;
+  max-width: 340px;
+}
+
+/* Weather SVG Animations */
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@keyframes floatBob {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-7px); }
+}
+@keyframes rainDrop {
+  0% { transform: translateY(-6px); opacity: 0.9; }
+  100% { transform: translateY(14px); opacity: 0.1; }
+}
+@keyframes swayTree {
+  0%, 100% { transform: rotate(-4deg); }
+  50% { transform: rotate(6deg); }
+}
+@keyframes flashBolt {
+  0%, 82%, 100% { opacity: 0.25; }
+  88%, 94% { opacity: 1; }
+}
+
+.anim-spin { transform-origin: center; animation: spinSlow 16s linear infinite; }
+.anim-bob { animation: floatBob 3s ease-in-out infinite; }
+.anim-rain { animation: rainDrop 1.1s linear infinite; }
+.anim-sway { transform-origin: 50% 90%; animation: swayTree 2.2s ease-in-out infinite; }
+.anim-flash { animation: flashBolt 2.6s ease-in-out infinite; }
+
+/* Stage 6 Matching */
+.match-board {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-xl);
+}
+.match-col {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+.match-tile {
+  background: var(--surface-container);
+  border: 3px solid var(--outline-variant);
+  border-radius: var(--rounded);
+  padding: var(--space-md) var(--space-lg);
+  min-height: 74px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-md);
+  font-weight: 800;
+  font-size: var(--subhead-size);
+  cursor: pointer;
+  transition: transform var(--dur-short) var(--ease-bounce), border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+}
+.match-tile:hover:not(:disabled) { transform: var(--pop-scale); }
+.match-tile.is-picked {
+  border-color: var(--primary);
+  background: var(--primary-container);
+}
+.match-tile.is-matched {
+  border-color: var(--positive);
+  background: var(--positive-container);
+  cursor: default;
+}
+
+/* Stage 7 Unscramble */
+.letter-slots {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+}
+.letter-slot {
+  width: 58px;
+  height: 64px;
+  border-radius: var(--rounded);
+  border: 3px dashed var(--outline);
+  background: var(--surface-container);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  font-size: 1.65rem;
+  color: var(--on-surface);
+  cursor: pointer;
+}
+.letter-slot.is-filled {
+  border-style: solid;
+  border-color: var(--primary);
+  background: var(--surface-container-low);
+  box-shadow: var(--shadow-pink);
+}
+.letter-bank {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+}
+.letter-tile {
+  width: 58px;
+  height: 64px;
+  border-radius: var(--rounded);
+  border: 0;
+  background: var(--secondary);
+  color: var(--on-secondary);
+  font-weight: 900;
+  font-size: 1.65rem;
+  box-shadow: var(--shadow-grape);
+  cursor: pointer;
+  transition: transform var(--dur-short) var(--ease-bounce), opacity var(--dur-micro);
+}
+.letter-tile:hover:not(:disabled) { transform: var(--pop-scale); }
+.letter-tile:disabled { opacity: 0.25; cursor: default; }
+
+/* Activity 1: Dress for the Weather */
+.dress-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: var(--space-xl);
+  align-items: start;
+}
+.dress-stage {
+  border-radius: var(--rounded-lg);
+  padding: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-md);
+  min-height: 360px;
+  border: 3px dashed var(--outline-variant);
+  background: linear-gradient(180deg, var(--sky-day-bottom) 0%, var(--meadow-green) 100%);
+  transition: border-color var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-bounce);
+}
+.dress-stage.is-drag-over {
+  border-color: var(--primary);
+  transform: scale(1.02);
+}
+.wardrobe-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(130px, 100%), 1fr));
+  gap: var(--space-md);
+}
+.cloth-card {
+  background: var(--surface-container-low);
+  border: 3px solid var(--outline-variant);
+  border-radius: var(--rounded);
+  padding: var(--space-md) var(--space-sm);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-xs);
+  cursor: grab;
+  box-shadow: var(--shadow-sky);
+  transition: transform var(--dur-short) var(--ease-bounce), border-color var(--dur-micro);
+}
+.cloth-card:hover { transform: var(--lift); border-color: var(--primary); }
+.cloth-card.is-worn {
+  background: var(--positive-container);
+  border-color: var(--positive);
+}
+
+/* Activity 2: Pop the Weather */
+.pop-arena {
+  position: relative;
+  width: 100%;
+  min-height: 380px;
+  border-radius: var(--rounded-lg);
+  background: linear-gradient(180deg, var(--sky-day-top) 0%, var(--sky-day-bottom) 100%);
+  overflow: hidden;
+  box-shadow: var(--shadow-sky);
+  padding: var(--space-md);
+}
+.pop-bubble {
+  position: absolute;
+  width: 122px;
+  height: 122px;
+  border-radius: var(--rounded-full);
+  background: var(--surface-container-low);
+  border: 4px solid var(--surface-container-low);
+  box-shadow: var(--shadow-pink-deep);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  cursor: pointer;
+  animation: floatBob 2.6s ease-in-out infinite;
+  transition: transform var(--dur-short) var(--ease-bounce), opacity var(--dur-short) var(--ease-out);
+}
+.pop-bubble:hover { transform: scale(1.08); }
+.pop-bubble.is-popped {
+  transform: scale(1.45);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Activity 3: Storybook Adventure */
+.story-canvas {
+  border-radius: var(--rounded-lg);
+  padding: var(--space-xl);
+  min-height: 320px;
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: var(--space-xl);
+  align-items: center;
+  box-shadow: var(--shadow-grape);
+}
+.story-scene-sunny { background: linear-gradient(180deg, var(--sky-day-top) 0%, var(--sky-day-bottom) 68%, var(--meadow-green) 68%, var(--meadow-dark) 100%); }
+.story-scene-rainy { background: linear-gradient(180deg, var(--sky-storm-top) 0%, var(--sky-storm-bottom) 68%, var(--meadow-dark) 68%, var(--leaf-dark) 100%); }
+.story-scene-windy { background: linear-gradient(180deg, var(--sky-snow-top) 0%, var(--sky-day-bottom) 68%, var(--meadow-green) 68%, var(--meadow-dark) 100%); }
+.story-scene-cold  { background: linear-gradient(180deg, var(--sky-snow-top) 0%, var(--sky-snow-bottom) 68%, var(--cloud-white) 68%, var(--sky-snow-top) 100%); }
+.story-scene-rainbow { background: linear-gradient(180deg, var(--sky-sunset-top) 0%, var(--sky-sunset-bottom) 68%, var(--meadow-green) 68%, var(--meadow-dark) 100%); }
+
+.story-dialogue-box {
+  background: var(--surface-container-low);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-lg);
+  box-shadow: var(--shadow-pink);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+/* Board Game */
+.board-layout {
+  display: grid;
+  grid-template-columns: 1.45fr 0.95fr;
+  gap: var(--space-lg);
+  align-items: start;
+}
+.board-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: var(--space-sm);
+  background: var(--surface-container);
+  padding: var(--space-md);
+  border-radius: var(--rounded-lg);
+  box-shadow: var(--shadow-sky);
+}
+.board-tile {
+  background: var(--surface-container-low);
+  border-radius: var(--rounded);
+  padding: var(--space-xs);
+  min-height: 76px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  text-align: center;
+  border: 2px solid var(--outline-variant);
+  position: relative;
+}
+.board-tile.tile-start { background: var(--positive-container); border-color: var(--positive); }
+.board-tile.tile-finish { background: var(--warning-container); border-color: var(--warning); }
+.board-tile.tile-rainbow { background: var(--primary-container); border-color: var(--primary); }
+.board-tile.tile-sunny { background: var(--warning-container); border-color: var(--sun-orange); }
+.board-tile.tile-rainy { background: var(--sky-day-bottom); border-color: var(--tertiary); }
+.board-tile.tile-windy { background: var(--positive-container); border-color: var(--leaf-green); }
+.board-tile.tile-cloudy { background: var(--surface-container-high); border-color: var(--secondary); }
+.board-tile.tile-storm { background: var(--error-container); border-color: var(--error); }
+
+.tile-num {
+  font-size: 0.7rem;
+  font-weight: 800;
+  color: var(--on-surface-variant);
+  align-self: flex-start;
+}
+.tile-tag {
+  font-size: 0.65rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  line-height: 1.1;
+}
+.token-row {
+  display: flex;
+  gap: 3px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.player-token {
+  width: 20px;
+  height: 20px;
+  border-radius: var(--rounded-full);
+  border: 2px solid var(--surface-container-low);
+  box-shadow: var(--shadow-pink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.65rem;
+  font-weight: 900;
+  color: var(--on-primary);
+}
+.token-c0 { background: var(--primary); }
+.token-c1 { background: var(--secondary); }
+.token-c2 { background: var(--warning); }
+.token-c3 { background: var(--tertiary); }
+
+.dice-face {
+  width: 72px;
+  height: 72px;
+  border-radius: var(--rounded);
+  background: var(--surface-container-low);
+  border: 3px solid var(--primary);
+  box-shadow: var(--shadow-pink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  font-weight: 900;
+  color: var(--primary);
+}
+.dice-face.is-rolling {
+  animation: spinSlow 240ms linear infinite;
+}
+
+.board-sidebar {
+  background: var(--surface-container);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.player-row {
+  background: var(--surface-container-low);
+  border-radius: var(--rounded);
+  padding: var(--space-sm) var(--space-md);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  border: 2px solid transparent;
+}
+.player-row.is-turn {
+  border-color: var(--primary);
+  box-shadow: var(--shadow-pink);
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 900px) {
+  .welcome-hero, .dress-layout, .story-canvas, .board-layout {
+    grid-template-columns: 1fr;
+  }
+  .board-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+@media (max-width: 640px) {
+  .app-shell {
+    padding: var(--space-sm) var(--space-sm) var(--space-xl);
+  }
+  .stage-card {
+    padding: var(--space-lg) var(--space-md);
+  }
+  .match-board {
+    grid-template-columns: 1fr;
+  }
+  .board-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .pop-bubble {
+    width: 96px;
+    height: 96px;
+  }
+}
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <!-- Static Top Navigation Bar -->
+  <header class="top-bar">
+    <div class="brand-group">
+      <button type="button" class="btn btn-soft btn-icon" onclick="goToPage(0)" aria-label="Home">
+        <i data-lucide="home" aria-hidden="true"></i>
+        <span>Home</span>
+      </button>
+      <h1 class="brand-title">Weather <em>Adventure</em></h1>
+      <span class="page-pill" id="top-page-pill">Page 1 of 13</span>
+    </div>
+
+    <div class="controls-group">
+      <div class="segmented" role="group" aria-label="Learning Level">
+        <button type="button" class="seg-btn" id="lvl-kinder" onclick="setLevel('kindergarten')">Kindergarten</button>
+        <button type="button" class="seg-btn" id="lvl-elem" onclick="setLevel('elementary')">Elementary</button>
+      </div>
+
+      <div class="star-pill" aria-label="Stars earned">
+        <i data-lucide="star" aria-hidden="true"></i>
+        <span id="star-count">0</span>
+      </div>
+
+      <button type="button" class="btn btn-soft btn-icon" id="ambient-btn" onclick="toggleAmbient()" aria-label="Toggle gentle background music">
+        <i data-lucide="music" aria-hidden="true"></i>
+        <span id="ambient-label">Music Off</span>
+      </button>
+
+      <button type="button" class="btn btn-soft btn-icon" id="mute-btn" onclick="toggleMute()" aria-label="Mute or unmute sound">
+        <i data-lucide="volume-2" aria-hidden="true"></i>
+        <span id="mute-label">Sound On</span>
+      </button>
+
+      <button type="button" class="btn btn-secondary btn-icon" onclick="toggleStageMap()" aria-label="Open adventure map">
+        <i data-lucide="map" aria-hidden="true"></i>
+        <span>Map</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Progress Strip -->
+  <div class="progress-wrap">
+    <div class="progress-track" aria-label="Adventure Progress">
+      <div class="progress-fill" id="progress-fill" style="width: 7.7%"></div>
+    </div>
+  </div>
+
+  <!-- Collapsible Stage Jump Map -->
+  <section class="stage-map-panel" id="stage-map-panel" aria-label="Adventure Stage Map">
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-md); flex-wrap:wrap;">
+      <div>
+        <p class="kicker">Explorer Map</p>
+        <h2 class="stage-headline" style="font-size:1.4rem;">Jump to Any <em>Stage</em></h2>
+      </div>
+      <div style="display:flex; gap:var(--space-sm); flex-wrap:wrap;">
+        <button type="button" class="btn btn-soft" id="reset-all-btn" onclick="resetAllProgress(this)">Reset All Progress</button>
+        <button type="button" class="btn btn-primary" onclick="toggleStageMap()">Close Map</button>
+      </div>
+    </div>
+    <div class="stage-map-grid" id="stage-map-grid"></div>
+  </section>
+
+  <!-- Main Stage Content Area -->
+  <main id="stage-container" class="stage-card" aria-live="polite"></main>
+
+  <!-- Bottom Page-by-Page Navigation Bar -->
+  <nav class="pager-bar" aria-label="Page navigation">
+    <button type="button" class="btn btn-soft" id="prev-btn" onclick="prevPage()">
+      <i data-lucide="arrow-left" aria-hidden="true"></i>
+      <span>Previous</span>
+    </button>
+
+    <div class="pager-center">
+      <div class="dot-strip" id="dot-strip"></div>
+      <button type="button" class="btn btn-soft" onclick="restartCurrentStage()">
+        <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+        <span>Restart Activity</span>
+      </button>
+    </div>
+
+    <button type="button" class="btn btn-primary" id="next-btn" onclick="nextPage()">
+      <span>Next</span>
+      <i data-lucide="arrow-right" aria-hidden="true"></i>
+    </button>
+  </nav>
+</div>
+
+<api-shim></api-shim>
+<script>
+/* =========================================================================
+   1. CORE VOCABULARY & CURRICULUM DATA (Backtick strings for safe escaping)
+   ========================================================================= */
+const WEATHERS = [
+  { id: `sunny`,  word: `SUNNY`,  label: `Sunny`,  sentence: `It's sunny!`,  clue: `Bright yellow sun in a blue sky`, soundLabel: `Cheerful morning birds` },
+  { id: `rainy`,  word: `RAINY`,  label: `Rainy`,  sentence: `It's rainy!`,  clue: `Raindrops falling from gray clouds`, soundLabel: `Steady rain falling` },
+  { id: `cloudy`, word: `CLOUDY`, label: `Cloudy`, sentence: `It's cloudy!`, clue: `Soft white and gray clouds in the sky`, soundLabel: `Soft breeze through clouds` },
+  { id: `windy`,  word: `WINDY`,  label: `Windy`,  sentence: `It's windy!`,  clue: `Trees bending and leaves flying`, soundLabel: `Strong wind whooshing` },
+  { id: `snowy`,  word: `SNOWY`,  label: `Snowy`,  sentence: `It's snowy!`,  clue: `Snowflakes falling in winter`, soundLabel: `Sparkly winter chimes` },
+  { id: `stormy`, word: `STORMY`, label: `Stormy`, sentence: `It's stormy!`, clue: `Dark clouds, lightning, and heavy rain`, soundLabel: `Thunder rumble and storm` },
+  { id: `hot`,    word: `HOT`,    label: `Hot`,    sentence: `It's hot!`,    clue: `Sweating under a blazing hot sun`, soundLabel: `Warm summer cicada hum` },
+  { id: `cold`,   word: `COLD`,   label: `Cold`,   sentence: `It's cold!`,   clue: `Shivering in a warm winter coat`, soundLabel: `Frosty icy wind` }
+];
+
+const CLOTHES = [
+  { id: `jacket`,     name: `Jacket` },
+  { id: `tshirt`,     name: `T-shirt` },
+  { id: `hat`,        name: `Hat` },
+  { id: `umbrella`,   name: `Umbrella` },
+  { id: `boots`,      name: `Boots` },
+  { id: `sunglasses`, name: `Sunglasses` },
+  { id: `raincoat`,   name: `Raincoat` },
+  { id: `scarf`,      name: `Scarf` }
+];
+
+const DRESS_SCENARIOS = [
+  {
+    weather: `sunny`,
+    prompt: `It's sunny. Wear a hat and sunglasses!`,
+    kinderPrompt: `It's sunny! Wear a hat!`,
+    required: [`sunglasses`, `hat`],
+    suitable: [`sunglasses`, `hat`, `tshirt`]
+  },
+  {
+    weather: `rainy`,
+    prompt: `It's rainy. Take an umbrella and wear a raincoat!`,
+    kinderPrompt: `It's rainy! Take an umbrella!`,
+    required: [`umbrella`, `raincoat`],
+    suitable: [`umbrella`, `raincoat`, `boots`]
+  },
+  {
+    weather: `cold`,
+    prompt: `It's cold. Wear a jacket and a scarf!`,
+    kinderPrompt: `It's cold! Wear a jacket!`,
+    required: [`jacket`, `scarf`],
+    suitable: [`jacket`, `scarf`, `hat`, `boots`]
+  },
+  {
+    weather: `hot`,
+    prompt: `It's hot. Wear a T-shirt and sunglasses!`,
+    kinderPrompt: `It's hot! Wear a T-shirt!`,
+    required: [`tshirt`, `sunglasses`],
+    suitable: [`tshirt`, `sunglasses`, `hat`]
+  },
+  {
+    weather: `snowy`,
+    prompt: `It's snowy. Wear a jacket and boots!`,
+    kinderPrompt: `It's snowy! Wear boots!`,
+    required: [`jacket`, `boots`],
+    suitable: [`jacket`, `boots`, `scarf`, `hat`]
+  }
+];
+
+const PAGES = [
+  { id: `welcome`,     short: `Welcome`,            title: `Welcome to Weather World` },
+  { id: `discover`,    short: `Discover`,           title: `Discover the Weather` },
+  { id: `listen`,      short: `Listen & Find`,      title: `Listen and Find` },
+  { id: `guess`,       short: `Guess Weather`,      title: `Guess the Weather` },
+  { id: `detective`,   short: `Sound Detective`,    title: `Weather Sound Detective` },
+  { id: `match`,       short: `Match`,              title: `Match the Weather` },
+  { id: `unscramble`,  short: `Unscramble`,         title: `Unscramble the Weather` },
+  { id: `dialogue`,    short: `How's the Weather?`, title: `How's the Weather?` },
+  { id: `dress`,       short: `Dress Up Game`,      title: `Dress for the Weather` },
+  { id: `pop`,         short: `Pop the Weather`,    title: `Pop the Weather Arcade` },
+  { id: `story`,       short: `Story Adventure`,    title: `Rabbit's Weather Adventure` },
+  { id: `challenge`,   short: `Final Challenge`,    title: `The Weather Challenge` },
+  { id: `boardgame`,   short: `Board Game`,         title: `Race to the Sunshine!` }
+];
+
+/* =========================================================================
+   2. PERSISTENT APP STATE & SHIM INTEGRATION
+   ========================================================================= */
+let appState = {
+  currentPage: 0,
+  level: `kindergarten`,
+  muted: false,
+  ambientOn: false,
+  stars: 0,
+  completedPages: [],
+  discoveredWords: [],
+  popBestScore: 0,
+  storyBestChapter: 0
+};
+
+let runtime = {
+  mapOpen: false,
+  listen: null,
+  guess: null,
+  detective: null,
+  match: null,
+  unscramble: null,
+  dialogue: null,
+  dress: null,
+  pop: null,
+  story: null,
+  challenge: null,
+  board: null
+};
+
+let ambientTimer = null;
+let audioCtx = null;
+
+function saveState() {
+  if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+    window.notebookAppApi.setAppState({
+      currentPage: appState.currentPage,
+      level: appState.level,
+      muted: appState.muted,
+      ambientOn: appState.ambientOn,
+      stars: appState.stars,
+      completedPages: appState.completedPages,
+      discoveredWords: appState.discoveredWords,
+      popBestScore: appState.popBestScore,
+      storyBestChapter: appState.storyBestChapter
+    }).catch(function () {});
+  }
+}
+
+function addStars(amount, pageIdx) {
+  appState.stars += amount;
+  if (typeof pageIdx === `number` && appState.completedPages.indexOf(pageIdx) === -1) {
+    appState.completedPages.push(pageIdx);
+  }
+  updateChrome();
+  saveState();
+}
+
+function markPageComplete(pageIdx) {
+  if (appState.completedPages.indexOf(pageIdx) === -1) {
+    appState.completedPages.push(pageIdx);
+    updateChrome();
+    saveState();
+  }
+}
+
+/* =========================================================================
+   3. AUDIO ENGINE (Web Speech TTS + Synthesized Web Audio SFX & Weather)
+   ========================================================================= */
+function getAudioCtx() {
+  if (!audioCtx) {
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    if (Ctx) audioCtx = new Ctx();
+  }
+  if (audioCtx && audioCtx.state === `suspended`) {
+    audioCtx.resume().catch(function () {});
+  }
+  return audioCtx;
+}
+
+function speak(text, rateOverride) {
+  if (appState.muted) return;
+  if (!(`speechSynthesis` in window)) return;
+  try {
+    window.speechSynthesis.cancel();
+    const utter = new SpeechSynthesisUtterance(text);
+    utter.lang = `en-US`;
+    utter.rate = rateOverride || (appState.level === `kindergarten` ? 0.86 : 0.94);
+    utter.pitch = 1.08;
+    const voices = window.speechSynthesis.getVoices();
+    const enVoice = voices.find(function (v) { return v.lang && v.lang.indexOf(`en`) === 0; });
+    if (enVoice) utter.voice = enVoice;
+    window.speechSynthesis.speak(utter);
+  } catch (e) {}
+}
+
+function playSfx(kind) {
+  if (appState.muted) return;
+  const ctx = getAudioCtx();
+  if (!ctx) return;
+  const now = ctx.currentTime;
+
+  if (kind === `success`) {
+    [523.25, 659.25, 783.99, 1046.5].forEach(function (freq, i) {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = `triangle`;
+      osc.frequency.setValueAtTime(freq, now + i * 0.07);
+      gain.gain.setValueAtTime(0.001, now + i * 0.07);
+      gain.gain.exponentialRampToValueAtTime(0.16, now + i * 0.07 + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.07 + 0.28);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now + i * 0.07);
+      osc.stop(now + i * 0.07 + 0.3);
+    });
+  } else if (kind === `pop`) {
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = `sine`;
+    osc.frequency.setValueAtTime(340, now);
+    osc.frequency.exponentialRampToValueAtTime(920, now + 0.09);
+    gain.gain.setValueAtTime(0.22, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(now);
+    osc.stop(now + 0.13);
+  } else if (kind === `tryagain`) {
+    [330, 293.66].forEach(function (freq, i) {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = `sine`;
+      osc.frequency.setValueAtTime(freq, now + i * 0.11);
+      gain.gain.setValueAtTime(0.12, now + i * 0.11);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.11 + 0.18);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now + i * 0.11);
+      osc.stop(now + i * 0.11 + 0.2);
+    });
+  } else if (kind === `dice`) {
+    for (let i = 0; i < 5; i++) {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = `square`;
+      osc.frequency.setValueAtTime(220 + i * 55, now + i * 0.06);
+      gain.gain.setValueAtTime(0.06, now + i * 0.06);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.06 + 0.04);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now + i * 0.06);
+      osc.stop(now + i * 0.06 + 0.05);
+    }
+  } else if (kind === `fanfare`) {
+    [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach(function (freq, i) {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = `triangle`;
+      osc.frequency.setValueAtTime(freq, now + i * 0.1);
+      gain.gain.setValueAtTime(0.16, now + i * 0.1);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.1 + 0.45);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now + i * 0.1);
+      osc.stop(now + i * 0.1 + 0.48);
+    });
+  } else {
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = `sine`;
+    osc.frequency.setValueAtTime(520, now);
+    gain.gain.setValueAtTime(0.08, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(now);
+    osc.stop(now + 0.07);
+  }
+}
+
+function playWeatherSound(weatherId) {
+  if (appState.muted) return;
+  const ctx = getAudioCtx();
+  if (!ctx) return;
+  const now = ctx.currentTime;
+
+  function makeNoise(duration) {
+    const bufferSize = Math.floor(ctx.sampleRate * duration);
+    const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+    const data = buffer.getChannelData(0);
+    for (let i = 0; i < bufferSize; i++) {
+      data[i] = Math.random() * 2 - 1;
+    }
+    const src = ctx.createBufferSource();
+    src.buffer = buffer;
+    return src;
+  }
+
+  if (weatherId === `rainy`) {
+    const noise = makeNoise(2.2);
+    const filter = ctx.createBiquadFilter();
+    filter.type = `bandpass`;
+    filter.frequency.setValueAtTime(1600, now);
+    filter.Q.setValueAtTime(0.8, now);
+    const gain = ctx.createGain();
+    gain.gain.setValueAtTime(0.01, now);
+    gain.gain.linearRampToValueAtTime(0.18, now + 0.25);
+    gain.gain.linearRampToValueAtTime(0.001, now + 2.2);
+    noise.connect(filter);
+    filter.connect(gain);
+    gain.connect(ctx.destination);
+    noise.start(now);
+  } else if (weatherId === `windy`) {
+    const noise = makeNoise(2.3);
+    const filter = ctx.createBiquadFilter();
+    filter.type = `bandpass`;
+    filter.frequency.setValueAtTime(280, now);
+    filter.frequency.exponentialRampToValueAtTime(920, now + 0.9);
+    filter.frequency.exponentialRampToValueAtTime(320, now + 2.1);
+    filter.Q.setValueAtTime(4.5, now);
+    const gain = ctx.createGain();
+    gain.gain.setValueAtTime(0.01, now);
+    gain.gain.linearRampToValueAtTime(0.24, now + 0.6);
+    gain.gain.linearRampToValueAtTime(0.001, now + 2.3);
+    noise.connect(filter);
+    filter.connect(gain);
+    gain.connect(ctx.destination);
+    noise.start(now);
+  } else if (weatherId === `stormy`) {
+    const noise = makeNoise(2.4);
+    const low = ctx.createBiquadFilter();
+    low.type = `lowpass`;
+    low.frequency.setValueAtTime(190, now);
+    const gain = ctx.createGain();
+    gain.gain.setValueAtTime(0.35, now);
+    gain.gain.exponentialRampToValueAtTime(0.12, now + 0.9);
+    gain.gain.linearRampToValueAtTime(0.001, now + 2.4);
+    noise.connect(low);
+    low.connect(gain);
+    gain.connect(ctx.destination);
+    noise.start(now);
+
+    const crack = ctx.createOscillator();
+    const cGain = ctx.createGain();
+    crack.type = `sawtooth`;
+    crack.frequency.setValueAtTime(160, now);
+    crack.frequency.exponentialRampToValueAtTime(48, now + 0.45);
+    cGain.gain.setValueAtTime(0.2, now);
+    cGain.gain.exponentialRampToValueAtTime(0.001, now + 0.5);
+    crack.connect(cGain);
+    cGain.connect(ctx.destination);
+    crack.start(now);
+    crack.stop(now + 0.52);
+  } else if (weatherId === `snowy`) {
+    [1046.5, 1318.5, 1567.98, 2093].forEach(function (freq, i) {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = `sine`;
+      osc.frequency.setValueAtTime(freq, now + i * 0.32);
+      gain.gain.setValueAtTime(0.11, now + i * 0.32);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.32 + 0.65);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now + i * 0.32);
+      osc.stop(now + i * 0.32 + 0.7);
+    });
+  } else {
+    [0, 0.42, 0.95, 1.35].forEach(function (offset) {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = `sine`;
+      osc.frequency.setValueAtTime(1450, now + offset);
+      osc.frequency.exponentialRampToValueAtTime(2200, now + offset + 0.1);
+      osc.frequency.exponentialRampToValueAtTime(1650, now + offset + 0.18);
+      gain.gain.setValueAtTime(0.001, now + offset);
+      gain.gain.linearRampToValueAtTime(0.12, now + offset + 0.04);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + offset + 0.22);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now + offset);
+      osc.stop(now + offset + 0.24);
+    });
+  }
+}
+
+function startAmbientLoop() {
+  stopAmbientLoop();
+  if (!appState.ambientOn || appState.muted) return;
+  const notes = [523.25, 587.33, 659.25, 783.99, 880, 783.99, 659.25, 587.33];
+  let idx = 0;
+  ambientTimer = setInterval(function () {
+    if (!appState.ambientOn || appState.muted) return;
+    const ctx = getAudioCtx();
+    if (!ctx) return;
+    const now = ctx.currentTime;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = `sine`;
+    osc.frequency.setValueAtTime(notes[idx % notes.length], now);
+    gain.gain.setValueAtTime(0.001, now);
+    gain.gain.linearRampToValueAtTime(0.032, now + 0.05);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.65);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(now);
+    osc.stop(now + 0.7);
+    idx++;
+  }, 750);
+}
+
+function stopAmbientLoop() {
+  if (ambientTimer) {
+    clearInterval(ambientTimer);
+    ambientTimer = null;
+  }
+}
+
+/* =========================================================================
+   4. STORYBOOK SVG ILLUSTRATIONS (Tokenized Colors Only)
+   ========================================================================= */
+function renderWeatherSVG(weatherId, size) {
+  const s = size || 120;
+  if (weatherId === `sunny`) {
+    return `<svg width="${s}" height="${s}" viewBox="0 0 120 120" aria-hidden="true">
+      <rect x="4" y="4" width="112" height="112" rx="26" fill="var(--sky-day-bottom)"/>
+      <g class="anim-spin" style="transform-origin: 60px 56px;">
+        <circle cx="60" cy="56" r="36" fill="none" stroke="var(--sun-gold)" stroke-width="7" stroke-dasharray="10 12" stroke-linecap="round"/>
+      </g>
+      <circle cx="60" cy="56" r="24" fill="var(--sun-gold)" stroke="var(--sun-orange)" stroke-width="3"/>
+      <circle cx="52" cy="52" r="3" fill="var(--on-surface)"/>
+      <circle cx="68" cy="52" r="3" fill="var(--on-surface)"/>
+      <path d="M52 62 Q60 69 68 62" fill="none" stroke="var(--on-surface)" stroke-width="2.5" stroke-linecap="round"/>
+      <ellipse cx="90" cy="88" rx="18" ry="9" fill="var(--cloud-white)"/>
+      <circle cx="84" cy="83" r="8" fill="var(--cloud-white)"/>
+    </svg>`;
+  }
+  if (weatherId === `rainy`) {
+    return `<svg width="${s}" height="${s}" viewBox="0 0 120 120" aria-hidden="true">
+      <rect x="4" y="4" width="112" height="112" rx="26" fill="var(--sky-day-bottom)"/>
+      <g class="anim-bob">
+        <ellipse cx="60" cy="46" rx="34" ry="16" fill="var(--cloud-gray)"/>
+        <circle cx="44" cy="36" r="15" fill="var(--cloud-gray)"/>
+        <circle cx="66" cy="32" r="18" fill="var(--cloud-gray)"/>
+      </g>
+      <g class="anim-rain">
+        <line x1="38" y1="68" x2="34" y2="82" stroke="var(--rain-blue)" stroke-width="4" stroke-linecap="round"/>
+        <line x1="56" y1="72" x2="52" y2="86" stroke="var(--rain-blue)" stroke-width="4" stroke-linecap="round"/>
+        <line x1="74" y1="68" x2="70" y2="82" stroke="var(--rain-blue)" stroke-width="4" stroke-linecap="round"/>
+        <line x1="88" y1="74" x2="84" y2="88" stroke="var(--rain-blue)" stroke-width="4" stroke-linecap="round"/>
+      </g>
+      <path d="M36 96 Q60 76 84 96 Z" fill="var(--primary)"/>
+      <path d="M60 96 L60 107 Q60 112 66 111" fill="none" stroke="var(--on-surface)" stroke-width="3" stroke-linecap="round"/>
+    </svg>`;
+  }
+  if (weatherId === `cloudy`) {
+    return `<svg width="${s}" height="${s}" viewBox="0 0 120 120" aria-hidden="true">
+      <rect x="4" y="4" width="112" height="112" rx="26" fill="var(--sky-snow-top)"/>
+      <g class="anim-bob">
+        <ellipse cx="46" cy="48" rx="26" ry="13" fill="var(--cloud-gray)"/>
+        <circle cx="38" cy="40" r="13" fill="var(--cloud-gray)"/>
+        <circle cx="56" cy="38" r="15" fill="var(--cloud-gray)"/>
+      </g>
+      <g>
+        <ellipse cx="66" cy="74" rx="34" ry="17" fill="var(--cloud-white)"/>
+        <circle cx="50" cy="64" r="16" fill="var(--cloud-white)"/>
+        <circle cx="72" cy="60" r="19" fill="var(--cloud-white)"/>
+        <circle cx="58" cy="70" r="2.5" fill="var(--on-surface)"/>
+        <circle cx="72" cy="70" r="2.5" fill="var(--on-surface)"/>
+        <path d="M60 76 Q65 80 70 76" fill="none" stroke="var(--on-surface)" stroke-width="2.2" stroke-linecap="round"/>
+      </g>
+    </svg>`;
+  }
+  if (weatherId === `windy`) {
+    return `<svg width="${s}" height="${s}" viewBox="0 0 120 120" aria-hidden="true">
+      <rect x="4" y="4" width="112" height="112" rx="26" fill="var(--positive-container)"/>
+      <g class="anim-sway">
+        <path d="M40 104 L44 64 L52 64 L48 104 Z" fill="var(--trunk-brown)"/>
+        <ellipse cx="52" cy="52" rx="22" ry="18" fill="var(--leaf-green)"/>
+        <ellipse cx="66" cy="58" rx="16" ry="13" fill="var(--meadow-dark)"/>
+      </g>
+      <path d="M16 36 Q46 32 62 36 Q72 38 70 30 Q68 24 60 26" fill="none" stroke="var(--tertiary)" stroke-width="4" stroke-linecap="round"/>
+      <path d="M22 50 Q58 46 84 50 Q94 52 92 43 Q90 37 82 39" fill="none" stroke="var(--tertiary)" stroke-width="4" stroke-linecap="round"/>
+      <ellipse cx="94" cy="72" rx="7" ry="4" transform="rotate(-24 94 72)" fill="var(--leaf-dark)"/>
+      <ellipse cx="86" cy="88" rx="6" ry="3.5" transform="rotate(18 86 88)" fill="var(--sun-orange)"/>
+    </svg>`;
+  }
+  if (weatherId === `snowy`) {
+    return `<svg width="${s}" height="${s}" viewBox="0 0 120 120" aria-hidden="true">
+      <rect x="4" y="4" width="112" height="112" rx="26" fill="var(--sky-snow-bottom)"/>
+      <path d="M4 94 Q60 80 116 94 L116 116 L4 116 Z" fill="var(--sky-snow-top)"/>
+      <circle cx="60" cy="82" r="16" fill="var(--cloud-white)" stroke="var(--sky-day-top)" stroke-width="2"/>
+      <circle cx="60" cy="58" r="12" fill="var(--cloud-white)" stroke="var(--sky-day-top)" stroke-width="2"/>
+      <rect x="48" y="42" width="24" height="5" rx="2" fill="var(--primary)"/>
+      <rect x="53" y="31" width="14" height="12" rx="2" fill="var(--primary)"/>
+      <path d="M52 68 L68 68" stroke="var(--cloth-red)" stroke-width="5" stroke-linecap="round"/>
+      <g class="anim-rain">
+        <circle cx="28" cy="30" r="4" fill="var(--cloud-white)" stroke="var(--tertiary)" stroke-width="1.5"/>
+        <circle cx="92" cy="34" r="4" fill="var(--cloud-white)" stroke="var(--tertiary)" stroke-width="1.5"/>
+        <circle cx="34" cy="58" r="3.5" fill="var(--cloud-white)" stroke="var(--tertiary)" stroke-width="1.5"/>
+        <circle cx="88" cy="64" r="3.5" fill="var(--cloud-white)" stroke="var(--tertiary)" stroke-width="1.5"/>
+      </g>
+    </svg>`;
+  }
+  if (weatherId === `stormy`) {
+    return `<svg width="${s}" height="${s}" viewBox="0 0 120 120" aria-hidden="true">
+      <rect x="4" y="4" width="112" height="112" rx="26" fill="var(--sky-storm-top)"/>
+      <g class="anim-bob">
+        <ellipse cx="60" cy="44" rx="36" ry="17" fill="var(--cloud-dark)"/>
+        <circle cx="44" cy="34" r="16" fill="var(--cloud-dark)"/>
+        <circle cx="68" cy="30" r="19" fill="var(--cloud-dark)"/>
+      </g>
+      <polygon class="anim-flash" points="64,52 50,76 62,76 54,102 78,70 64,70" fill="var(--sun-gold)" stroke="var(--cloud-white)" stroke-width="1.5"/>
+      <line x1="34" y1="68" x2="28" y2="86" stroke="var(--rain-blue)" stroke-width="3.5" stroke-linecap="round"/>
+      <line x1="88" y1="68" x2="82" y2="86" stroke="var(--rain-blue)" stroke-width="3.5" stroke-linecap="round"/>
+    </svg>`;
+  }
+  if (weatherId === `hot`) {
+    return `<svg width="${s}" height="${s}" viewBox="0 0 120 120" aria-hidden="true">
+      <rect x="4" y="4" width="112" height="112" rx="26" fill="var(--warning-container)"/>
+      <circle cx="44" cy="42" r="22" fill="var(--sun-orange)" stroke="var(--sun-gold)" stroke-width="5"/>
+      <rect x="82" y="24" width="14" height="62" rx="7" fill="var(--cloud-white)" stroke="var(--on-surface)" stroke-width="2.5"/>
+      <circle cx="89" cy="86" r="12" fill="var(--cloth-red)" stroke="var(--on-surface)" stroke-width="2.5"/>
+      <rect x="86" y="34" width="6" height="50" rx="3" fill="var(--cloth-red)"/>
+      <path d="M22 86 Q32 78 42 86 Q52 94 62 86" fill="none" stroke="var(--sun-orange)" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M22 100 Q32 92 42 100 Q52 108 62 100" fill="none" stroke="var(--sun-orange)" stroke-width="3.5" stroke-linecap="round"/>
+    </svg>`;
+  }
+  /* cold */
+  return `<svg width="${s}" height="${s}" viewBox="0 0 120 120" aria-hidden="true">
+    <rect x="4" y="4" width="112" height="112" rx="26" fill="var(--sky-snow-top)"/>
+    <g class="anim-bob">
+      <line x1="48" y1="28" x2="48" y2="84" stroke="var(--tertiary)" stroke-width="5" stroke-linecap="round"/>
+      <line x1="24" y1="42" x2="72" y2="70" stroke="var(--tertiary)" stroke-width="5" stroke-linecap="round"/>
+      <line x1="72" y1="42" x2="24" y2="70" stroke="var(--tertiary)" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="48" cy="56" r="7" fill="var(--cloud-white)" stroke="var(--tertiary)" stroke-width="3"/>
+    </g>
+    <rect x="84" y="26" width="14" height="60" rx="7" fill="var(--cloud-white)" stroke="var(--on-surface)" stroke-width="2.5"/>
+    <circle cx="91" cy="86" r="11" fill="var(--tertiary)" stroke="var(--on-surface)" stroke-width="2.5"/>
+    <rect x="88" y="68" width="6" height="18" rx="3" fill="var(--tertiary)"/>
+  </svg>`;
+}
+
+function renderClothingSVG(itemId, size) {
+  const s = size || 72;
+  if (itemId === `jacket`) {
+    return `<svg width="${s}" height="${s}" viewBox="0 0 80 80" aria-hidden="true">
+      <path d="M22 20 L10 34 L18 42 L24 34 L24 66 L56 66 L56 34 L62 42 L70 34 L58 20 L48 16 Q40 22 32 16 Z" fill="var(--cloth-blue)" stroke="var(--on-surface)" stroke-width="2.5" stroke-linejoin="round"/>
+      <line x1="40" y1="22" x2="40" y2="66" stroke="var(--cloud-white)" stroke-width="2.5"/>
+    </svg>`;
+  }
+  if (itemId === `tshirt`) {
+    return `<svg width="${s}" height="${s}" viewBox="0 0 80 80" aria-hidden="true">
+      <path d="M24 18 L10 28 L18 40 L25 35 L25 66 L55 66 L55 35 L62 40 L70 28 L56 18 Q40 25 24 18 Z" fill="var(--cloth-teal)" stroke="var(--on-surface)" stroke-width="2.5" stroke-linejoin="round"/>
+      <circle cx="40" cy="44" r="7" fill="var(--sun-gold)"/>
+    </svg>`;
+  }
+  if (itemId === `hat`) {
+    return `<svg width="${s}" height="${s}" viewBox="0 0 80 80" aria-hidden="true">
+      <path d="M20 46 Q20 20 40 20 Q60 20 60 46 Z" fill="var(--sun-gold)" stroke="var(--on-surface)" stroke-width="2.5"/>
+      <ellipse cx="40" cy="48" rx="30" ry="7" fill="var(--cloth-orange)" stroke="var(--on-surface)" stroke-width="2.5"/>
+      <rect x="21" y="39" width="38" height="6" rx="3" fill="var(--primary)"/>
+    </svg>`;
+  }
+  if (itemId === `umbrella`) {
+    return `<svg width="${s}" height="${s}" viewBox="0 0 80 80" aria-hidden="true">
+      <path d="M12 40 Q40 12 68 40 Z" fill="var(--primary)" stroke="var(--on-surface)" stroke-width="2.5"/>
+      <line x1="40" y1="16" x2="40" y2="62" stroke="var(--on-surface)" stroke-width="3" stroke-linecap="round"/>
+      <path d="M40 62 Q40 70 49 69" fill="none" stroke="var(--on-surface)" stroke-width="3" stroke-linecap="round"/>
+    </svg>`;
+  }
+  if (itemId === `boots`) {
+    return `<svg width="${s}" height="${s}" viewBox="0 0 80 80" aria-hidden="true">
+      <path d="M18 22 L34 22 L34 52 L42 54 L42 64 L16 64 Z" fill="var(--cloth-purple)" stroke="var(--on-surface)" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M46 22 L62 22 L62 52 L70 54 L70 64 L44 64 Z" fill="var(--cloth-purple)" stroke="var(--on-surface)" stroke-width="2.5" stroke-linejoin="round"/>
+    </svg>`;
+  }
+  if (itemId === `sunglasses`) {
+    return `<svg width="${s}" height="${s}" viewBox="0 0 80 80" aria-hidden="true">
+      <rect x="10" y="30" width="26" height="18" rx="6" fill="var(--on-surface)" stroke="var(--primary)" stroke-width="3"/>
+      <rect x="44" y="30" width="26" height="18" rx="6" fill="var(--on-surface)" stroke="var(--primary)" stroke-width="3"/>
+      <line x1="36" y1="36" x2="44" y2="36" stroke="var(--primary)" stroke-width="3"/>
+      <line x1="16" y1="35" x2="23" y2="35" stroke="var(--cloud-white)" stroke-width="2" stroke-linecap="round"/>
+      <line x1="50" y1="35" x2="57" y2="35" stroke="var(--cloud-white)" stroke-width="2" stroke-linecap="round"/>
+    </svg>`;
+  }
+  if (itemId === `raincoat`) {
+    return `<svg width="${s}" height="${s}" viewBox="0 0 80 80" aria-hidden="true">
+      <path d="M24 22 L10 38 L18 45 L24 38 L22 68 L58 68 L56 38 L62 45 L70 38 L56 22 Q40 12 24 22 Z" fill="var(--cloth-yellow)" stroke="var(--on-surface)" stroke-width="2.5" stroke-linejoin="round"/>
+      <circle cx="40" cy="36" r="2.5" fill="var(--on-surface)"/>
+      <circle cx="40" cy="48" r="2.5" fill="var(--on-surface)"/>
+      <circle cx="40" cy="60" r="2.5" fill="var(--on-surface)"/>
+    </svg>`;
+  }
+  /* scarf */
+  return `<svg width="${s}" height="${s}" viewBox="0 0 80 80" aria-hidden="true">
+    <rect x="16" y="24" width="48" height="14" rx="7" fill="var(--cloth-red)" stroke="var(--on-surface)" stroke-width="2.5"/>
+    <path d="M44 36 L58 36 L62 66 L46 66 Z" fill="var(--cloth-red)" stroke="var(--on-surface)" stroke-width="2.5" stroke-linejoin="round"/>
+    <line x1="24" y1="24" x2="24" y2="38" stroke="var(--cloud-white)" stroke-width="3"/>
+    <line x1="36" y1="24" x2="36" y2="38" stroke="var(--cloud-white)" stroke-width="3"/>
+  </svg>`;
+}
+
+function renderCharacterSVG(species, wornItems, mood, size) {
+  const s = size || 190;
+  const worn = Array.isArray(wornItems) ? wornItems : [];
+  const has = function (id) { return worn.indexOf(id) !== -1; };
+  const isBear = species === `bear`;
+  const bodyColor = isBear ? `var(--bear-fur)` : `var(--rabbit-fur)`;
+  const earInner = isBear ? `var(--bear-snout)` : `var(--rabbit-ear)`;
+
+  let ears = ``;
+  if (isBear) {
+    ears = `
+      <circle cx="52" cy="44" r="14" fill="${bodyColor}" stroke="var(--on-surface)" stroke-width="3"/>
+      <circle cx="52" cy="44" r="7" fill="${earInner}"/>
+      <circle cx="108" cy="44" r="14" fill="${bodyColor}" stroke="var(--on-surface)" stroke-width="3"/>
+      <circle cx="108" cy="44" r="7" fill="${earInner}"/>`;
+  } else {
+    ears = `
+      <ellipse cx="58" cy="30" rx="11" ry="26" transform="rotate(-10 58 30)" fill="${bodyColor}" stroke="var(--on-surface)" stroke-width="3"/>
+      <ellipse cx="58" cy="32" rx="5.5" ry="17" transform="rotate(-10 58 32)" fill="${earInner}"/>
+      <ellipse cx="102" cy="30" rx="11" ry="26" transform="rotate(10 102 30)" fill="${bodyColor}" stroke="var(--on-surface)" stroke-width="3"/>
+      <ellipse cx="102" cy="32" rx="5.5" ry="17" transform="rotate(10 102 32)" fill="${earInner}"/>`;
+  }
+
+  let torsoCloth = `<ellipse cx="80" cy="134" rx="34" ry="38" fill="${bodyColor}" stroke="var(--on-surface)" stroke-width="3"/>`;
+  if (has(`tshirt`)) {
+    torsoCloth = `
+      <ellipse cx="80" cy="134" rx="34" ry="38" fill="${bodyColor}" stroke="var(--on-surface)" stroke-width="3"/>
+      <path d="M48 112 L34 128 L44 138 L52 128 L52 162 L108 162 L108 128 L116 138 L126 128 L112 112 Z" fill="var(--cloth-teal)" stroke="var(--on-surface)" stroke-width="3" stroke-linejoin="round"/>
+      <circle cx="80" cy="138" r="7" fill="var(--sun-gold)"/>`;
+  }
+  if (has(`jacket`)) {
+    torsoCloth = `
+      <ellipse cx="80" cy="134" rx="34" ry="38" fill="${bodyColor}" stroke="var(--on-surface)" stroke-width="3"/>
+      <path d="M46 110 L32 132 L42 142 L50 130 L50 166 L110 166 L110 130 L118 142 L128 132 L114 110 Z" fill="var(--cloth-blue)" stroke="var(--on-surface)" stroke-width="3" stroke-linejoin="round"/>
+      <line x1="80" y1="112" x2="80" y2="166" stroke="var(--cloud-white)" stroke-width="3"/>`;
+  }
+  if (has(`raincoat`)) {
+    torsoCloth = `
+      <ellipse cx="80" cy="134" rx="34" ry="38" fill="${bodyColor}" stroke="var(--on-surface)" stroke-width="3"/>
+      <path d="M46 108 L32 132 L42 142 L50 130 L48 170 L112 170 L110 130 L118 142 L128 132 L114 108 Z" fill="var(--cloth-yellow)" stroke="var(--on-surface)" stroke-width="3" stroke-linejoin="round"/>
+      <circle cx="80" cy="128" r="3" fill="var(--on-surface)"/>
+      <circle cx="80" cy="144" r="3" fill="var(--on-surface)"/>`;
+  }
+
+  let bootsLayer = `
+    <ellipse cx="62" cy="176" rx="12" ry="8" fill="${bodyColor}" stroke="var(--on-surface)" stroke-width="3"/>
+    <ellipse cx="98" cy="176" rx="12" ry="8" fill="${bodyColor}" stroke="var(--on-surface)" stroke-width="3"/>`;
+  if (has(`boots`)) {
+    bootsLayer = `
+      <path d="M52 158 L68 158 L68 174 L74 176 L74 183 L50 183 Z" fill="var(--cloth-purple)" stroke="var(--on-surface)" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M92 158 L108 158 L108 174 L114 176 L114 183 L90 183 Z" fill="var(--cloth-purple)" stroke="var(--on-surface)" stroke-width="3" stroke-linejoin="round"/>`;
+  }
+
+  const scarfLayer = has(`scarf`) ? `
+    <rect x="52" y="102" width="56" height="14" rx="7" fill="var(--cloth-red)" stroke="var(--on-surface)" stroke-width="2.5"/>
+    <path d="M84 114 L98 114 L102 142 L86 142 Z" fill="var(--cloth-red)" stroke="var(--on-surface)" stroke-width="2.5"/>` : ``;
+
+  const hatLayer = has(`hat`) ? `
+    <path d="M52 52 Q52 26 80 26 Q108 26 108 52 Z" fill="var(--sun-gold)" stroke="var(--on-surface)" stroke-width="3"/>
+    <ellipse cx="80" cy="54" rx="40" ry="8" fill="var(--cloth-orange)" stroke="var(--on-surface)" stroke-width="3"/>` : ``;
+
+  const glassesLayer = has(`sunglasses`) ? `
+    <rect x="52" y="64" width="24" height="15" rx="5" fill="var(--on-surface)" stroke="var(--primary)" stroke-width="2.5"/>
+    <rect x="84" y="64" width="24" height="15" rx="5" fill="var(--on-surface)" stroke="var(--primary)" stroke-width="2.5"/>
+    <line x1="76" y1="70" x2="84" y2="70" stroke="var(--primary)" stroke-width="2.5"/>` : ``;
+
+  const umbrellaLayer = has(`umbrella`) ? `
+    <g>
+      <line x1="132" y1="42" x2="132" y2="142" stroke="var(--on-surface)" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M86 48 Q132 6 172 48 Z" fill="var(--primary)" stroke="var(--on-surface)" stroke-width="3"/>
+      <path d="M126 138 Q132 146 138 140" fill="none" stroke="var(--on-surface)" stroke-width="3"/>
+    </g>` : ``;
+
+  let mouth = `<path d="M72 88 Q80 95 88 88" fill="none" stroke="var(--on-surface)" stroke-width="2.5" stroke-linecap="round"/>`;
+  if (mood === `shivering`) {
+    mouth = `<path d="M70 90 Q75 86 80 90 Q85 94 90 90" fill="none" stroke="var(--on-surface)" stroke-width="2.5" stroke-linecap="round"/>`;
+  } else if (mood === `surprised`) {
+    mouth = `<circle cx="80" cy="90" r="5" fill="var(--primary)"/>`;
+  }
+
+  return `<svg width="${s}" height="${s}" viewBox="0 0 180 195" aria-hidden="true">
+    ${ears}
+    ${bootsLayer}
+    ${torsoCloth}
+    <circle cx="80" cy="74" r="35" fill="${bodyColor}" stroke="var(--on-surface)" stroke-width="3"/>
+    ${isBear ? `<ellipse cx="80" cy="83" rx="15" ry="11" fill="var(--bear-snout)"/>` : ``}
+    <circle cx="67" cy="71" r="4" fill="var(--on-surface)"/>
+    <circle cx="93" cy="71" r="4" fill="var(--on-surface)"/>
+    <ellipse cx="80" cy="80" rx="5.5" ry="4" fill="var(--primary)"/>
+    ${mouth}
+    <circle cx="56" cy="82" r="5" fill="var(--primary-container)" opacity="0.7"/>
+    <circle cx="104" cy="82" r="5" fill="var(--primary-container)" opacity="0.7"/>
+    ${glassesLayer}
+    ${scarfLayer}
+    ${hatLayer}
+    ${umbrellaLayer}
+  </svg>`;
+}
+
+/* =========================================================================
+   5. NAVIGATION & CHROME HELPERS
+   ========================================================================= */
+function shuffle(arr) {
+  const copy = arr.slice();
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    const tmp = copy[i];
+    copy[i] = copy[j];
+    copy[j] = tmp;
+  }
+  return copy;
+}
+
+function updateChrome() {
+  const pill = document.getElementById(`top-page-pill`);
+  if (pill) pill.textContent = `Page ${appState.currentPage + 1} of ${PAGES.length}`;
+
+  const starsEl = document.getElementById(`star-count`);
+  if (starsEl) starsEl.textContent = String(appState.stars);
+
+  const progFill = document.getElementById(`progress-fill`);
+  if (progFill) {
+    const pct = ((appState.currentPage + 1) / PAGES.length) * 100;
+    progFill.style.width = `${pct.toFixed(1)}%`;
+  }
+
+  const prevBtn = document.getElementById(`prev-btn`);
+  if (prevBtn) prevBtn.disabled = appState.currentPage === 0;
+
+  const nextBtn = document.getElementById(`next-btn`);
+  if (nextBtn) {
+    nextBtn.disabled = appState.currentPage === PAGES.length - 1;
+    const span = nextBtn.querySelector(`span`);
+    if (span) span.textContent = appState.currentPage === 0 ? `Start Adventure` : `Next`;
+  }
+
+  const kBtn = document.getElementById(`lvl-kinder`);
+  const eBtn = document.getElementById(`lvl-elem`);
+  if (kBtn) kBtn.classList.toggle(`is-active`, appState.level === `kindergarten`);
+  if (eBtn) eBtn.classList.toggle(`is-active`, appState.level === `elementary`);
+
+  const muteLabel = document.getElementById(`mute-label`);
+  if (muteLabel) muteLabel.textContent = appState.muted ? `Muted` : `Sound On`;
+
+  const ambLabel = document.getElementById(`ambient-label`);
+  if (ambLabel) ambLabel.textContent = appState.ambientOn ? `Music On` : `Music Off`;
+
+  const dotStrip = document.getElementById(`dot-strip`);
+  if (dotStrip) {
+    dotStrip.innerHTML = PAGES.map(function (p, idx) {
+      const cls = [
+        `page-dot`,
+        idx === appState.currentPage ? `is-active` : ``,
+        appState.completedPages.indexOf(idx) !== -1 ? `is-done` : ``
+      ].join(` `).trim();
+      return `<button type="button" class="${cls}" onclick="goToPage(${idx})" title="${p.title}" aria-label="Go to page ${idx + 1}: ${p.title}"></button>`;
+    }).join(``);
+  }
+
+  const mapGrid = document.getElementById(`stage-map-grid`);
+  if (mapGrid) {
+    mapGrid.innerHTML = PAGES.map(function (p, idx) {
+      const done = appState.completedPages.indexOf(idx) !== -1;
+      const cls = [
+        `map-node`,
+        idx === appState.currentPage ? `is-current` : ``,
+        done ? `is-done` : ``
+      ].join(` `).trim();
+      return `<button type="button" class="${cls}" onclick="goToPage(${idx}); toggleStageMap(false);">
+        <span class="map-num">${done ? `★` : idx + 1}</span>
+        <span>${p.short}</span>
+      </button>`;
+    }).join(``);
+  }
+}
+
+function goToPage(idx) {
+  if (idx < 0 || idx >= PAGES.length) return;
+  clearPopTimer();
+  appState.currentPage = idx;
+  updateChrome();
+  renderCurrentPage();
+  saveState();
+  window.scrollTo({ top: 0, behavior: `smooth` });
+}
+
+function nextPage() {
+  if (appState.currentPage < PAGES.length - 1) {
+    playSfx(`click`);
+    goToPage(appState.currentPage + 1);
+  }
+}
+
+function prevPage() {
+  if (appState.currentPage > 0) {
+    playSfx(`click`);
+    goToPage(appState.currentPage - 1);
+  }
+}
+
+function setLevel(lvl) {
+  appState.level = lvl;
+  playSfx(`click`);
+  updateChrome();
+  renderCurrentPage();
+  saveState();
+  speak(lvl === `kindergarten` ? `Kindergarten mode! Listen and play!` : `Elementary mode! Read and build sentences!`);
+}
+
+function toggleMute() {
+  appState.muted = !appState.muted;
+  if (appState.muted && `speechSynthesis` in window) {
+    window.speechSynthesis.cancel();
+  }
+  if (appState.muted) stopAmbientLoop();
+  else if (appState.ambientOn) startAmbientLoop();
+  updateChrome();
+  saveState();
+}
+
+function toggleAmbient() {
+  appState.ambientOn = !appState.ambientOn;
+  if (appState.ambientOn && !appState.muted) startAmbientLoop();
+  else stopAmbientLoop();
+  updateChrome();
+  saveState();
+}
+
+function toggleStageMap(forceVal) {
+  const panel = document.getElementById(`stage-map-panel`);
+  if (!panel) return;
+  runtime.mapOpen = typeof forceVal === `boolean` ? forceVal : !runtime.mapOpen;
+  panel.classList.toggle(`is-open`, runtime.mapOpen);
+}
+
+function resetAllProgress(btn) {
+  if (btn.dataset.armed !== `true`) {
+    btn.dataset.armed = `true`;
+    btn.textContent = `Click again to reset stars`;
+    setTimeout(function () {
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.textContent = `Reset All Progress`;
+      }
+    }, 3500);
+    return;
+  }
+  btn.dataset.armed = `false`;
+  btn.textContent = `Reset All Progress`;
+  appState.stars = 0;
+  appState.completedPages = [];
+  appState.discoveredWords = [];
+  appState.popBestScore = 0;
+  appState.storyBestChapter = 0;
+  runtime.listen = null;
+  runtime.guess = null;
+  runtime.detective = null;
+  runtime.match = null;
+  runtime.unscramble = null;
+  runtime.dress = null;
+  runtime.pop = null;
+  runtime.story = null;
+  runtime.challenge = null;
+  runtime.board = null;
+  updateChrome();
+  renderCurrentPage();
+  saveState();
+}
+
+function restartCurrentStage() {
+  playSfx(`click`);
+  const id = PAGES[appState.currentPage].id;
+  if (id === `listen`) runtime.listen = null;
+  if (id === `guess`) runtime.guess = null;
+  if (id === `detective`) runtime.detective = null;
+  if (id === `match`) runtime.match = null;
+  if (id === `unscramble`) runtime.unscramble = null;
+  if (id === `dialogue`) runtime.dialogue = null;
+  if (id === `dress`) runtime.dress = null;
+  if (id === `pop`) { clearPopTimer(); runtime.pop = null; }
+  if (id === `story`) runtime.story = null;
+  if (id === `challenge`) runtime.challenge = null;
+  if (id === `boardgame`) runtime.board = null;
+  renderCurrentPage();
+}
+
+/* =========================================================================
+   6. PAGE RENDERERS
+   ========================================================================= */
+function renderCurrentPage() {
+  const container = document.getElementById(`stage-container`);
+  if (!container) return;
+  const page = PAGES[appState.currentPage];
+
+  if (page.id === `welcome`) renderWelcome(container);
+  else if (page.id === `discover`) renderDiscover(container);
+  else if (page.id === `listen`) renderListenFind(container);
+  else if (page.id === `guess`) renderGuessWeather(container);
+  else if (page.id === `detective`) renderSoundDetective(container);
+  else if (page.id === `match`) renderMatchWeather(container);
+  else if (page.id === `unscramble`) renderUnscramble(container);
+  else if (page.id === `dialogue`) renderDialogue(container);
+  else if (page.id === `dress`) renderDressGame(container);
+  else if (page.id === `pop`) renderPopGame(container);
+  else if (page.id === `story`) renderStoryGame(container);
+  else if (page.id === `challenge`) renderFinalChallenge(container);
+  else if (page.id === `boardgame`) renderBoardGame(container);
+
+  if (window.lucide && typeof window.lucide.createIcons === `function`) {
+    window.lucide.createIcons();
+  }
+}
+
+/* --- STAGE 1: WELCOME --- */
+function renderWelcome(el) {
+  markPageComplete(0);
+  el.innerHTML = `
+    <div class="welcome-hero">
+      <div class="welcome-copy">
+        <p class="kicker">Stage 1 · Welcome to the Weather World</p>
+        <h2 class="display-headline">Weather <em>Adventure!</em></h2>
+        <p style="margin:0; color:var(--on-surface-variant);">
+          ${appState.level === `kindergarten`
+            ? `Listen, look at pictures, tap, and play with Pip the Rabbit and Barnaby the Bear!`
+            : `Explore 8 weather words, read sentences, solve puzzles, and race to Sunshine Castle!`}
+        </p>
+        <div style="display:flex; gap:var(--space-sm); flex-wrap:wrap;">
+          <button type="button" class="btn btn-primary" onclick="speak('Hello! Welcome to Weather Adventure! Let us learn about the weather!'); nextPage();">
+            <i data-lucide="play" aria-hidden="true"></i>
+            <span>START</span>
+          </button>
+          <button type="button" class="btn btn-soft" onclick="speak('Hello friend! I am Pip the Rabbit! Tap Start to explore sunny, rainy, and snowy days!')">
+            <i data-lucide="volume-2" aria-hidden="true"></i>
+            <span>Hear Welcome</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="welcome-scene">
+        <div style="display:flex; gap:var(--space-sm); flex-wrap:wrap; justify-content:center;">
+          ${renderWeatherSVG(`sunny`, 72)}
+          ${renderWeatherSVG(`rainy`, 72)}
+          ${renderWeatherSVG(`windy`, 72)}
+          ${renderWeatherSVG(`snowy`, 72)}
+        </div>
+        <div class="character-stage-row">
+          <div class="anim-bob">${renderCharacterSVG(`rabbit`, [`hat`], `happy`, 140)}</div>
+          <div class="anim-bob">${renderCharacterSVG(`bear`, [`sunglasses`], `happy`, 140)}</div>
+        </div>
+        <div class="speech-bubble">
+          "Hi! We are Pip and Barnaby! Ready for a weather adventure?"
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <p class="kicker">Choose Your Learning World</p>
+      <div class="card-grid" style="margin-top:var(--space-sm);">
+        <div class="sticker-card is-clickable" onclick="goToPage(1)">
+          ${renderWeatherSVG(`sunny`, 80)}
+          <strong>Discover &amp; Listen</strong>
+          <span style="color:var(--on-surface-variant); font-size:0.9rem;">Stages 2–8: 8 Weather Cards, Sound Detective &amp; Spelling</span>
+        </div>
+        <div class="sticker-card is-clickable" onclick="goToPage(8)">
+          ${renderClothingSVG(`umbrella`, 76)}
+          <strong>Dress for the Weather</strong>
+          <span style="color:var(--on-surface-variant); font-size:0.9rem;">Drag or tap clothes to dress Pip &amp; Barnaby</span>
+        </div>
+        <div class="sticker-card is-clickable" onclick="goToPage(9)">
+          ${renderWeatherSVG(`stormy`, 80)}
+          <strong>Pop the Weather!</strong>
+          <span style="color:var(--on-surface-variant); font-size:0.9rem;">3 arcade modes with floating weather bubbles</span>
+        </div>
+        <div class="sticker-card is-clickable" onclick="goToPage(10)">
+          ${renderCharacterSVG(`rabbit`, [`umbrella`], `happy`, 80)}
+          <strong>Rabbit's Storybook</strong>
+          <span style="color:var(--on-surface-variant); font-size:0.9rem;">5-chapter branching weather adventure</span>
+        </div>
+        <div class="sticker-card is-clickable" onclick="goToPage(12)">
+          ${renderWeatherSVG(`windy`, 80)}
+          <strong>Weather Board Game</strong>
+          <span style="color:var(--on-surface-variant); font-size:0.9rem;">28-tile multiplayer Race to the Sunshine!</span>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+/* --- STAGE 2: DISCOVER THE WEATHER --- */
+function renderDiscover(el) {
+  const doneCount = appState.discoveredWords.length;
+  el.innerHTML = `
+    <div class="stage-header">
+      <div>
+        <p class="kicker">Stage 2 · Vocabulary Cards</p>
+        <h2 class="stage-headline">Discover the <em>Weather</em></h2>
+        <p class="stage-lead">Tap any weather card to see it move and hear the English word and sentence.</p>
+      </div>
+      <div style="display:flex; gap:var(--space-sm); align-items:center; flex-wrap:wrap;">
+        <span class="page-pill">${doneCount} / 8 Explored</span>
+        <button type="button" class="btn btn-secondary" onclick="playAllWeatherCards()">
+          <i data-lucide="volume-2" aria-hidden="true"></i>
+          <span>Play All 8</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="card-grid">
+      ${WEATHERS.map(function (w) {
+        const explored = appState.discoveredWords.indexOf(w.id) !== -1;
+        return `<div class="sticker-card is-clickable ${explored ? `is-correct` : ``}" id="disc-${w.id}" onclick="exploreWeather('${w.id}')">
+          ${renderWeatherSVG(w.id, 118)}
+          <h3 style="margin:0; font-size:1.4rem; font-weight:900;">${w.word}</h3>
+          <p style="margin:0; font-weight:700; color:var(--primary);">${w.sentence}</p>
+          <button type="button" class="btn btn-soft" style="width:100%;" onclick="event.stopPropagation(); exploreWeather('${w.id}')">
+            <i data-lucide="volume-2" aria-hidden="true"></i>
+            <span>Listen</span>
+          </button>
+        </div>`;
+      }).join(``)}
+    </div>
+  `;
+}
+
+function exploreWeather(id) {
+  const w = WEATHERS.find(function (item) { return item.id === id; });
+  if (!w) return;
+  playSfx(`pop`);
+  speak(`${w.label}. ${w.sentence}`);
+  if (appState.discoveredWords.indexOf(id) === -1) {
+    appState.discoveredWords.push(id);
+    addStars(1, appState.discoveredWords.length >= 8 ? 1 : undefined);
+    renderDiscover(document.getElementById(`stage-container`));
+    if (window.lucide) window.lucide.createIcons();
+  }
+}
+
+function playAllWeatherCards() {
+  const text = WEATHERS.map(function (w) { return `${w.label}. ${w.sentence}`; }).join(` ... `);
+  speak(text, 0.85);
+}
+
+/* --- STAGE 3: LISTEN AND FIND --- */
+function initListen() {
+  const order = shuffle(WEATHERS);
+  runtime.listen = {
+    order: order,
+    idx: 0,
+    score: 0,
+    feedback: `Listen carefully! Find the weather!`,
+    tone: `neutral`,
+    answered: false,
+    options: makeOptions(order[0], 4)
+  };
+}
+
+function makeOptions(correctWeather, count) {
+  const others = shuffle(WEATHERS.filter(function (w) { return w.id !== correctWeather.id; })).slice(0, count - 1);
+  return shuffle([correctWeather].concat(others));
+}
+
+function renderListenFind(el) {
+  if (!runtime.listen) initListen();
+  const st = runtime.listen;
+
+  if (st.idx >= st.order.length) {
+    markPageComplete(2);
+    el.innerHTML = `
+      <div class="stage-header">
+        <div>
+          <p class="kicker">Stage 3 Complete</p>
+          <h2 class="stage-headline">Amazing <em>Listening!</em></h2>
+        </div>
+      </div>
+      <div class="feedback-banner is-success">
+        <span>You found ${st.score} out of ${st.order.length} weather words!</span>
+        <div style="display:flex; gap:var(--space-sm);">
+          <button type="button" class="btn btn-soft" onclick="runtime.listen=null; renderCurrentPage();">Play Again</button>
+          <button type="button" class="btn btn-primary" onclick="nextPage()">Next Stage</button>
+        </div>
+      </div>`;
+    return;
+  }
+
+  const target = st.order[st.idx];
+  el.innerHTML = `
+    <div class="stage-header">
+      <div>
+        <p class="kicker">Stage 3 · Round ${st.idx + 1} of ${st.order.length}</p>
+        <h2 class="stage-headline">Listen and <em>Find</em></h2>
+        <p class="stage-lead">Listen carefully! Tap the matching weather picture.</p>
+      </div>
+      <button type="button" class="btn btn-primary" onclick="speak('Listen carefully! Find the weather! ${target.label}!')">
+        <i data-lucide="volume-2" aria-hidden="true"></i>
+        <span>Play Weather Word</span>
+      </button>
+    </div>
+
+    <div class="feedback-banner is-${st.tone}">
+      <span>${st.feedback}</span>
+      ${st.answered ? `<button type="button" class="btn btn-primary" onclick="nextListenRound()">Next Question</button>` : ``}
+    </div>
+
+    <div class="card-grid">
+      ${st.options.map(function (opt) {
+        return `<button type="button" class="sticker-card is-clickable" id="lf-${opt.id}" onclick="pickListen('${opt.id}')">
+          ${renderWeatherSVG(opt.id, 130)}
+          ${appState.level === `elementary` ? `<span style="font-weight:800;">${opt.label}</span>` : ``}
+        </button>`;
+      }).join(``)}
+    </div>
+  `;
+}
+
+function pickListen(id) {
+  const st = runtime.listen;
+  if (!st || st.answered) return;
+  const target = st.order[st.idx];
+  const card = document.getElementById(`lf-${id}`);
+  if (id === target.id) {
+    st.answered = true;
+    st.score++;
+    st.feedback = `Amazing! It's ${target.label.toLowerCase()}!`;
+    st.tone = `success`;
+    playSfx(`success`);
+    speak(`Amazing! ${target.sentence}`);
+    addStars(1);
+    if (card) card.classList.add(`is-correct`);
+    setTimeout(function () { renderListenFind(document.getElementById(`stage-container`)); if (window.lucide) window.lucide.createIcons(); }, 450);
+  } else {
+    st.feedback = `Try again! Listen to the word one more time.`;
+    st.tone = `tryagain`;
+    playSfx(`tryagain`);
+    speak(`Try again! ${target.label}`);
+    if (card) card.classList.add(`is-wrong`);
+  }
+}
+
+function nextListenRound() {
+  const st = runtime.listen;
+  st.idx++;
+  if (st.idx < st.order.length) {
+    st.answered = false;
+    st.feedback = `Listen carefully! Find the weather!`;
+    st.tone = `neutral`;
+    st.options = makeOptions(st.order[st.idx], 4);
+    speak(st.order[st.idx].label);
+  }
+  renderListenFind(document.getElementById(`stage-container`));
+  if (window.lucide) window.lucide.createIcons();
+}
+
+/* --- STAGE 4: GUESS THE WEATHER --- */
+function initGuess() {
+  const order = shuffle(WEATHERS);
+  runtime.guess = {
+    order: order,
+    idx: 0,
+    score: 0,
+    answered: false,
+    feedback: `Look at the picture. How's the weather?`,
+    tone: `neutral`,
+    options: makeOptions(order[0], 3)
+  };
+}
+
+function renderGuessWeather(el) {
+  if (!runtime.guess) initGuess();
+  const st = runtime.guess;
+
+  if (st.idx >= st.order.length) {
+    markPageComplete(3);
+    el.innerHTML = `
+      <div class="stage-header">
+        <div>
+          <p class="kicker">Stage 4 Complete</p>
+          <h2 class="stage-headline">Weather <em>Visual Pro!</em></h2>
+        </div>
+      </div>
+      <div class="feedback-banner is-success">
+        <span>You guessed ${st.score} out of ${st.order.length} weather scenes!</span>
+        <div style="display:flex; gap:var(--space-sm);">
+          <button type="button" class="btn btn-soft" onclick="runtime.guess=null; renderCurrentPage();">Play Again</button>
+          <button type="button" class="btn btn-primary" onclick="nextPage()">Next Stage</button>
+        </div>
+      </div>`;
+    return;
+  }
+
+  const target = st.order[st.idx];
+  el.innerHTML = `
+    <div class="stage-header">
+      <div>
+        <p class="kicker">Stage 4 · Scene ${st.idx + 1} of ${st.order.length}</p>
+        <h2 class="stage-headline">Guess the <em>Weather</em></h2>
+        <p class="stage-lead">Question: "How's the weather?"</p>
+      </div>
+      <button type="button" class="btn btn-soft" onclick="speak('How is the weather?')">
+        <i data-lucide="volume-2" aria-hidden="true"></i>
+        <span>Hear Question</span>
+      </button>
+    </div>
+
+    <div style="display:flex; flex-direction:column; align-items:center; gap:var(--space-lg);">
+      <div class="sticker-card" style="padding:var(--space-xl); max-width:340px; width:100%;">
+        ${renderWeatherSVG(target.id, 170)}
+        <p style="margin:0; font-weight:800; font-size:1.25rem;">How's the weather?</p>
+      </div>
+
+      <div class="feedback-banner is-${st.tone}" style="width:100%;">
+        <span>${st.feedback}</span>
+        ${st.answered ? `<button type="button" class="btn btn-primary" onclick="nextGuessRound()">Next Scene</button>` : ``}
+      </div>
+
+      <div style="display:flex; gap:var(--space-md); flex-wrap:wrap; justify-content:center;">
+        ${st.options.map(function (opt) {
+          return `<div style="display:flex; align-items:center; gap:var(--space-xs);">
+            <button type="button" class="btn btn-secondary" onclick="pickGuess('${opt.id}')">
+              <span>${opt.word}</span>
+            </button>
+            ${appState.level === `kindergarten` ? `<button type="button" class="btn btn-soft btn-icon" aria-label="Hear ${opt.label}" onclick="speak('${opt.label}')"><i data-lucide="volume-2" aria-hidden="true"></i></button>` : ``}
+          </div>`;
+        }).join(``)}
+      </div>
+    </div>
+  `;
+}
+
+function pickGuess(id) {
+  const st = runtime.guess;
+  if (!st || st.answered) return;
+  const target = st.order[st.idx];
+  if (id === target.id) {
+    st.answered = true;
+    st.score++;
+    st.feedback = `Yes! ${target.sentence}`;
+    st.tone = `success`;
+    playSfx(`success`);
+    speak(`Yes! ${target.sentence}`);
+    addStars(1);
+    renderGuessWeather(document.getElementById(`stage-container`));
+    if (window.lucide) window.lucide.createIcons();
+  } else {
+    st.feedback = `Try again! Look closely at the picture clues.`;
+    st.tone = `tryagain`;
+    playSfx(`tryagain`);
+    speak(`Try again!`);
+    renderGuessWeather(document.getElementById(`stage-container`));
+    if (window.lucide) window.lucide.createIcons();
+  }
+}
+
+function nextGuessRound() {
+  const st = runtime.guess;
+  st.idx++;
+  if (st.idx < st.order.length) {
+    st.answered = false;
+    st.feedback = `Look at the picture. How's the weather?`;
+    st.tone = `neutral`;
+    st.options = makeOptions(st.order[st.idx], 3);
+  }
+  renderGuessWeather(document.getElementById(`stage-container`));
+  if (window.lucide) window.lucide.createIcons();
+}
+
+/* --- STAGE 5: WEATHER SOUND DETECTIVE --- */
+const SOUND_ITEMS = WEATHERS.filter(function (w) {
+  return [`rainy`, `windy`, `stormy`, `snowy`, `sunny`].indexOf(w.id) !== -1;
+});
+
+function initDetective() {
+  const order = shuffle(SOUND_ITEMS);
+  runtime.detective = {
+    order: order,
+    idx: 0,
+    score: 0,
+    answered: false,
+    feedback: `Press "Play Weather Sound" and listen carefully!`,
+    tone: `neutral`,
+    options: shuffle(SOUND_ITEMS).slice(0, 4).indexOf(order[0]) !== -1
+      ? shuffle(SOUND_ITEMS).slice(0, 4)
+      : shuffle([order[0]].concat(shuffle(SOUND_ITEMS.filter(function (w) { return w.id !== order[0].id; })).slice(0, 3)))
+  };
+}
+
+function renderSoundDetective(el) {
+  if (!runtime.detective) initDetective();
+  const st = runtime.detective;
+
+  if (st.idx >= st.order.length) {
+    markPageComplete(4);
+    el.innerHTML = `
+      <div class="stage-header">
+        <div>
+          <p class="kicker">Stage 5 Complete</p>
+          <h2 class="stage-headline">Super Sound <em>Detective!</em></h2>
+        </div>
+      </div>
+      <div class="feedback-banner is-success">
+        <span>You solved ${st.score} out of ${st.order.length} weather sounds!</span>
+        <div style="display:flex; gap:var(--space-sm);">
+          <button type="button" class="btn btn-soft" onclick="runtime.detective=null; renderCurrentPage();">Play Again</button>
+          <button type="button" class="btn btn-primary" onclick="nextPage()">Next Stage</button>
+        </div>
+      </div>`;
+    return;
+  }
+
+  const target = st.order[st.idx];
+  el.innerHTML = `
+    <div class="stage-header">
+      <div>
+        <p class="kicker">Stage 5 · Mystery ${st.idx + 1} of ${st.order.length}</p>
+        <h2 class="stage-headline">Weather Sound <em>Detective</em></h2>
+        <p class="stage-lead">Ask: "What can you hear?" Tap the matching weather picture.</p>
+      </div>
+      <div style="display:flex; gap:var(--space-sm); flex-wrap:wrap;">
+        <button type="button" class="btn btn-primary" onclick="playWeatherSound('${target.id}')">
+          <i data-lucide="headphones" aria-hidden="true"></i>
+          <span>Play Weather Sound</span>
+        </button>
+        <button type="button" class="btn btn-soft" onclick="speak('What can you hear? Clue: ${target.soundLabel}')">
+          <i data-lucide="volume-2" aria-hidden="true"></i>
+          <span>Audio Clue</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="feedback-banner is-${st.tone}">
+      <span>${st.feedback}</span>
+      ${st.answered ? `<button type="button" class="btn btn-primary" onclick="nextDetectiveRound()">Next Sound</button>` : ``}
+    </div>
+
+    <div class="card-grid">
+      ${st.options.map(function (opt) {
+        return `<button type="button" class="sticker-card is-clickable" onclick="pickDetective('${opt.id}')">
+          ${renderWeatherSVG(opt.id, 130)}
+          <strong>${opt.label}</strong>
+          <span style="font-size:0.85rem; color:var(--on-surface-variant);">${opt.soundLabel}</span>
+        </button>`;
+      }).join(``)}
+    </div>
+  `;
+}
+
+function pickDetective(id) {
+  const st = runtime.detective;
+  if (!st || st.answered) return;
+  const target = st.order[st.idx];
+  if (id === target.id) {
+    st.answered = true;
+    st.score++;
+    st.feedback = `Great ears! That sound is ${target.label.toLowerCase()}!`;
+    st.tone = `success`;
+    playSfx(`success`);
+    speak(`Great job! ${target.sentence}`);
+    addStars(1);
+  } else {
+    st.feedback = `Try again! Listen to the weather sound once more.`;
+    st.tone = `tryagain`;
+    playSfx(`tryagain`);
+    speak(`Try again!`);
+  }
+  renderSoundDetective(document.getElementById(`stage-container`));
+  if (window.lucide) window.lucide.createIcons();
+}
+
+function nextDetectiveRound() {
+  const st = runtime.detective;
+  st.idx++;
+  if (st.idx < st.order.length) {
+    st.answered = false;
+    st.feedback = `Press "Play Weather Sound" and listen carefully!`;
+    st.tone = `neutral`;
+    const target = st.order[st.idx];
+    const others = shuffle(SOUND_ITEMS.filter(function (w) { return w.id !== target.id; })).slice(0, 3);
+    st.options = shuffle([target].concat(others));
+  }
+  renderSoundDetective(document.getElementById(`stage-container`));
+  if (window.lucide) window.lucide.createIcons();
+}
+
+/* --- STAGE 6: MATCH THE WEATHER --- */
+function initMatch() {
+  const all = shuffle(WEATHERS);
+  runtime.match = {
+    round: 0,
+    sets: [all.slice(0, 4), all.slice(4, 8)],
+    words: [],
+    pics: [],
+    pickedWord: null,
+    pickedPic: null,
+    matched: [],
+    feedback: `Tap a word, then tap its matching picture (or drag a word onto a picture!).`,
+    tone: `neutral`
+  };
+  setupMatchRound();
+}
+
+function setupMatchRound() {
+  const st = runtime.match;
+  const set = st.sets[st.round];
+  st.words = shuffle(set);
+  st.pics = shuffle(set);
+  st.pickedWord = null;
+  st.pickedPic = null;
+  st.matched = [];
+}
+
+function renderMatchWeather(el) {
+  if (!runtime.match) initMatch();
+  const st = runtime.match;
+  const roundDone = st.matched.length === st.sets[st.round].length;
+
+  el.innerHTML = `
+    <div class="stage-header">
+      <div>
+        <p class="kicker">Stage 6 · Round ${st.round + 1} of 2</p>
+        <h2 class="stage-headline">Match the <em>Weather</em></h2>
+        <p class="stage-lead">Connect every English weather word to its picture.</p>
+      </div>
+      <span class="page-pill">${st.matched.length} / 4 Matched</span>
+    </div>
+
+    <div class="feedback-banner is-${st.tone}">
+      <span>${st.feedback}</span>
+      ${roundDone
+        ? (st.round === 0
+            ? `<button type="button" class="btn btn-primary" onclick="runtime.match.round=1; setupMatchRound(); runtime.match.feedback='Round 2! Match the next 4 words!'; runtime.match.tone='neutral'; renderCurrentPage();">Round 2</button>`
+            : `<button type="button" class="btn btn-primary" onclick="markPageComplete(5); nextPage();">Next Stage</button>`)
+        : ``}
+    </div>
+
+    <div class="match-board">
+      <div class="match-col">
+        <p class="kicker">Weather Words</p>
+        ${st.words.map(function (w) {
+          const isMatched = st.matched.indexOf(w.id) !== -1;
+          const isPicked = st.pickedWord === w.id;
+          return `<button type="button" class="match-tile ${isMatched ? `is-matched` : ``} ${isPicked ? `is-picked` : ``}"
+            draggable="${!isMatched}"
+            ondragstart="event.dataTransfer.setData('text/plain', '${w.id}')"
+            onclick="pickMatchWord('${w.id}')"
+            ${isMatched ? `disabled` : ``}>
+            <i data-lucide="volume-2" aria-hidden="true"></i>
+            <span>${w.word}</span>
+          </button>`;
+        }).join(``)}
+      </div>
+
+      <div class="match-col">
+        <p class="kicker">Weather Pictures</p>
+        ${st.pics.map(function (w) {
+          const isMatched = st.matched.indexOf(w.id) !== -1;
+          const isPicked = st.pickedPic === w.id;
+          return `<button type="button" class="match-tile ${isMatched ? `is-matched` : ``} ${isPicked ? `is-picked` : ``}"
+            ondragover="event.preventDefault()"
+            ondrop="event.preventDefault(); dropMatch('${w.id}', event.dataTransfer.getData('text/plain'))"
+            onclick="pickMatchPic('${w.id}')"
+            ${isMatched ? `disabled` : ``}>
+            ${renderWeatherSVG(w.id, 66)}
+            <span>${isMatched ? w.sentence : `?`}</span>
+          </button>`;
+        }).join(``)}
+      </div>
+    </div>
+  `;
+}
+
+function pickMatchWord(id) {
+  const st = runtime.match;
+  if (st.matched.indexOf(id) !== -1) return;
+  st.pickedWord = id;
+  speak(id);
+  checkMatchPair();
+}
+
+function pickMatchPic(id) {
+  const st = runtime.match;
+  if (st.matched.indexOf(id) !== -1) return;
+  st.pickedPic = id;
+  checkMatchPair();
+}
+
+function dropMatch(picId, wordId) {
+  const st = runtime.match;
+  if (!wordId || st.matched.indexOf(picId) !== -1) return;
+  st.pickedWord = wordId;
+  st.pickedPic = picId;
+  checkMatchPair();
+}
+
+function checkMatchPair() {
+  const st = runtime.match;
+  if (st.pickedWord && st.pickedPic) {
+    if (st.pickedWord === st.pickedPic) {
+      const w = WEATHERS.find(function (item) { return item.id === st.pickedWord; });
+      st.matched.push(st.pickedWord);
+      st.feedback = `Awesome match! ${w ? w.sentence : ``}`;
+      st.tone = `success`;
+      playSfx(`success`);
+      speak(w ? w.sentence : `Great!`);
+      addStars(1, st.round === 1 && st.matched.length === 4 ? 5 : undefined);
+    } else {
+      st.feedback = `Not quite! Try matching another pair.`;
+      st.tone = `tryagain`;
+      playSfx(`tryagain`);
+    }
+    st.pickedWord = null;
+    st.pickedPic = null;
+  }
+  renderMatchWeather(document.getElementById(`stage-container`));
+  if (window.lucide) window.lucide.createIcons();
+}
+
+/* --- STAGE 7: UNSCRAMBLE THE WEATHER --- */
+function initUnscramble() {
+  const order = shuffle(WEATHERS);
+  runtime.unscramble = {
+    order: order,
+    idx: 0,
+    score: 0,
+    solved: false,
+    feedback: `Tap the letter tiles in order to spell the weather word!`,
+    tone: `neutral`
+  };
+  setupUnscrambleWord();
+}
+
+function setupUnscrambleWord() {
+  const st = runtime.unscramble;
+  const word = st.order[st.idx].word;
+  let letters = word.split(``).map(function (ch, i) { return { ch: ch, id: i, used: false }; });
+  letters = shuffle(letters);
+  if (letters.map(function (l) { return l.ch; }).join(``) === word && letters.length > 1) {
+    const tmp = letters[0]; letters[0] = letters[1]; letters[1] = tmp;
+  }
+  st.tiles = letters;
+  st.slots = new Array(word.length).fill(null);
+  st.solved = false;
+  st.feedback = `Tap the letters to spell the weather word!`;
+  st.tone = `neutral`;
+}
+
+function renderUnscramble(el) {
+  if (!runtime.unscramble) initUnscramble();
+  const st = runtime.unscramble;
+
+  if (st.idx >= st.order.length) {
+    markPageComplete(6);
+    el.innerHTML = `
+      <div class="stage-header">
+        <div>
+          <p class="kicker">Stage 7 Complete</p>
+          <h2 class="stage-headline">Spelling <em>Champion!</em></h2>
+        </div>
+      </div>
+      <div class="feedback-banner is-success">
+        <span>You spelled ${st.score} weather words!</span>
+        <div style="display:flex; gap:var(--space-sm);">
+          <button type="button" class="btn btn-soft" onclick="runtime.unscramble=null; renderCurrentPage();">Play Again</button>
+          <button type="button" class="btn btn-primary" onclick="nextPage()">Next Stage</button>
+        </div>
+      </div>`;
+    return;
+  }
+
+  const target = st.order[st.idx];
+  el.innerHTML = `
+    <div class="stage-header">
+      <div>
+        <p class="kicker">Stage 7 · Word ${st.idx + 1} of ${st.order.length}</p>
+        <h2 class="stage-headline">Unscramble the <em>Weather</em></h2>
+        <p class="stage-lead">Arrange the scrambled letters to match the weather picture.</p>
+      </div>
+      <div style="display:flex; gap:var(--space-sm); flex-wrap:wrap;">
+        <button type="button" class="btn btn-soft" onclick="speak('${target.label}')">
+          <i data-lucide="volume-2" aria-hidden="true"></i>
+          <span>Hear Word</span>
+        </button>
+        <button type="button" class="btn btn-secondary" onclick="giveUnscrambleHint()">
+          <i data-lucide="lightbulb" aria-hidden="true"></i>
+          <span>Hint</span>
+        </button>
+        <button type="button" class="btn btn-soft" onclick="setupUnscrambleWord(); renderCurrentPage();">
+          <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+          <span>Reset Word</span>
+        </button>
+      </div>
+    </div>
+
+    <div style="display:flex; flex-direction:column; align-items:center; gap:var(--space-lg);">
+      <div class="sticker-card" style="padding:var(--space-md);">
+        ${renderWeatherSVG(target.id, 136)}
+        ${appState.level === `kindergarten` ? `<span style="color:var(--on-surface-variant); font-weight:700;">Starts with: ${target.word[0]}</span>` : ``}
+      </div>
+
+      <div class="letter-slots">
+        ${st.slots.map(function (tileId, slotIdx) {
+          const tile = tileId !== null ? st.tiles.find(function (t) { return t.id === tileId; }) : null;
+          return `<button type="button" class="letter-slot ${tile ? `is-filled` : ``}"
+            ondragover="event.preventDefault()"
+            ondrop="event.preventDefault(); dropLetterOnSlot(${slotIdx}, event.dataTransfer.getData('text/plain'))"
+            onclick="removeLetterFromSlot(${slotIdx})">${tile ? tile.ch : ``}</button>`;
+        }).join(``)}
+      </div>
+
+      <div class="letter-bank">
+        ${st.tiles.map(function (t) {
+          return `<button type="button" class="letter-tile"
+            draggable="${!t.used}"
+            ondragstart="event.dataTransfer.setData('text/plain', '${t.id}')"
+            onclick="placeLetterTile(${t.id})"
+            ${t.used ? `disabled` : ``}>${t.ch}</button>`;
+        }).join(``)}
+      </div>
+
+      <div class="feedback-banner is-${st.tone}" style="width:100%;">
+        <span>${st.feedback}</span>
+        ${st.solved ? `<button type="button" class="btn btn-primary" onclick="nextUnscrambleWord()">Next Word</button>` : ``}
+      </div>
+    </div>
+  `;
+}
+
+function placeLetterTile(tileId) {
+  const st = runtime.unscramble;
+  if (!st || st.solved) return;
+  const emptyIdx = st.slots.indexOf(null);
+  if (emptyIdx === -1) return;
+  const tile = st.tiles.find(function (t) { return t.id === tileId; });
+  if (!tile || tile.used) return;
+  tile.used = true;
+  st.slots[emptyIdx] = tileId;
+  playSfx(`click`);
+  checkUnscramble();
+}
+
+function dropLetterOnSlot(slotIdx, tileIdStr) {
+  const st = runtime.unscramble;
+  const tileId = parseInt(tileIdStr, 10);
+  if (!st || st.solved || isNaN(tileId)) return;
+  const tile = st.tiles.find(function (t) { return t.id === tileId; });
+  if (!tile || tile.used) return;
+  if (st.slots[slotIdx] !== null) return;
+  tile.used = true;
+  st.slots[slotIdx] = tileId;
+  playSfx(`click`);
+  checkUnscramble();
+}
+
+function removeLetterFromSlot(slotIdx) {
+  const st = runtime.unscramble;
+  if (!st || st.solved) return;
+  const tileId = st.slots[slotIdx];
+  if (tileId === null) return;
+  const tile = st.tiles.find(function (t) { return t.id === tileId; });
+  if (tile) tile.used = false;
+  st.slots[slotIdx] = null;
+  playSfx(`click`);
+  renderUnscramble(document.getElementById(`stage-container`));
+  if (window.lucide) window.lucide.createIcons();
+}
+
+function giveUnscrambleHint() {
+  const st = runtime.unscramble;
+  if (!st || st.solved) return;
+  const targetWord = st.order[st.idx].word;
+  const nextEmpty = st.slots.indexOf(null);
+  if (nextEmpty === -1) {
+    setupUnscrambleWord();
+  }
+  const idx = st.slots.indexOf(null);
+  const neededChar = targetWord[idx];
+  const candidate = st.tiles.find(function (t) { return !t.used && t.ch === neededChar; });
+  if (candidate) {
+    candidate.used = true;
+    st.slots[idx] = candidate.id;
+    speak(neededChar);
+    checkUnscramble();
+  } else {
+    speak(st.order[st.idx].label);
+  }
+}
+
+function checkUnscramble() {
+  const st = runtime.unscramble;
+  const target = st.order[st.idx];
+  if (st.slots.indexOf(null) === -1) {
+    const attempt = st.slots.map(function (tid) {
+      const t = st.tiles.find(function (item) { return item.id === tid; });
+      return t ? t.ch : ``;
+    }).join(``);
+    if (attempt === target.word) {
+      st.solved = true;
+      st.score++;
+      st.feedback = `Brilliant! You spelled ${target.word}! ${target.sentence}`;
+      st.tone = `success`;
+      playSfx(`success`);
+      speak(`Great job! ${target.word}! ${target.sentence}`);
+      addStars(2);
+    } else {
+      st.feedback = `Almost! Tap any letter to move it, or tap Reset Word.`;
+      st.tone = `tryagain`;
+      playSfx(`tryagain`);
+      speak(`Try again!`);
+    }
+  }
+  renderUnscramble(document.getElementById(`stage-container`));
+  if (window.lucide) window.lucide.createIcons();
+}
+
+function nextUnscrambleWord() {
+  const st = runtime.unscramble;
+  st.idx++;
+  if (st.idx < st.order.length) setupUnscrambleWord();
+  renderUnscramble(document.getElementById(`stage-container`));
+  if (window.lucide) window.lucide.createIcons();
+}
+
+/* --- STAGE 8: HOW'S THE WEATHER? --- */
+function initDialogue() {
+  const quizOrder = shuffle(WEATHERS).slice(0, 5);
+  runtime.dialogue = {
+    activeWeather: `sunny`,
+    quizOrder: quizOrder,
+    quizIdx: 0,
+    quizScore: 0,
+    answered: false,
+    feedback: `Look at the weather picture and choose the correct answer!`,
+    tone: `neutral`,
+    options: makeOptions(quizOrder[0], 3)
+  };
+}
+
+function renderDialogue(el) {
+  if (!runtime.dialogue) initDialogue();
+  const st = runtime.dialogue;
+  const curW = WEATHERS.find(function (w) { return w.id === st.activeWeather; }) || WEATHERS[0];
+  const quizDone = st.quizIdx >= st.quizOrder.length;
+  const qTarget = !quizDone ? st.quizOrder[st.quizIdx] : null;
+
+  el.innerHTML = `
+    <div class="stage-header">
+      <div>
+        <p class="kicker">Stage 8 · Everyday English Conversation</p>
+        <h2 class="stage-headline">How's the <em>Weather?</em></h2>
+        <p class="stage-lead">Practice asking and answering the weather question with Barnaby and Pip.</p>
+      </div>
+      <button type="button" class="btn btn-primary" onclick="speakDialogueConv()">
+        <i data-lucide="volume-2" aria-hidden="true"></i>
+        <span>Play Conversation</span>
+      </button>
+    </div>
+
+    <div class="card-grid-2">
+      <div class="sticker-card" style="background:var(--surface-container);">
+        ${renderCharacterSVG(`bear`, [], `happy`, 120)}
+        <div class="speech-bubble">"How's the weather?"</div>
+        <button type="button" class="btn btn-soft" onclick="speak('How is the weather?')">
+          <i data-lucide="volume-2" aria-hidden="true"></i>
+          <span>Listen Question</span>
+        </button>
+      </div>
+
+      <div class="sticker-card" style="background:var(--surface-container);">
+        <div style="display:flex; align-items:center; gap:var(--space-sm);">
+          ${renderCharacterSVG(`rabbit`, [], `happy`, 120)}
+          ${renderWeatherSVG(curW.id, 96)}
+        </div>
+        <div class="speech-bubble">"${curW.sentence}"</div>
+        <button type="button" class="btn btn-soft" onclick="speakWeatherSentence('${curW.id}')">
+          <i data-lucide="volume-2" aria-hidden="true"></i>
+          <span>Listen Answer</span>
+        </button>
+      </div>
+    </div>
+
+    <div style="display:flex; gap:var(--space-xs); flex-wrap:wrap; justify-content:center;">
+      ${WEATHERS.map(function (w) {
+        return `<button type="button" class="btn ${w.id === st.activeWeather ? `btn-primary` : `btn-soft`}" onclick="setDialogueWeather('${w.id}')">${w.label}</button>`;
+      }).join(``)}
+    </div>
+
+    <hr style="border:0; border-top:2px dashed var(--outline-variant); width:100%; margin:var(--space-sm) 0;">
+
+    ${quizDone ? `
+      <div class="feedback-banner is-success">
+        <span>Conversation Superstar! You answered ${st.quizScore} out of ${st.quizOrder.length} questions!</span>
+        <button type="button" class="btn btn-primary" onclick="markPageComplete(7); nextPage();">Continue to Dress-Up Game</button>
+      </div>
+    ` : `
+      <div style="display:flex; flex-direction:column; align-items:center; gap:var(--space-md);">
+        <h3 style="margin:0; font-size:1.3rem;">Picture Response (${st.quizIdx + 1} / ${st.quizOrder.length}): How's the weather?</h3>
+        ${renderWeatherSVG(qTarget.id, 130)}
+        <div class="feedback-banner is-${st.tone}" style="width:100%;">
+          <span>${st.feedback}</span>
+          ${st.answered ? `<button type="button" class="btn btn-primary" onclick="nextDialogueQuiz()">Next</button>` : ``}
+        </div>
+        <div style="display:flex; gap:var(--space-md); flex-wrap:wrap; justify-content:center;">
+          ${st.options.map(function (opt) {
+            return `<div style="display:flex; gap:var(--space-xs);">
+              <button type="button" class="btn btn-secondary" onclick="pickDialogueAnswer('${opt.id}')">${opt.sentence}</button>
+              ${appState.level === `kindergarten` ? `<button type="button" class="btn btn-soft btn-icon" aria-label="Hear ${opt.sentence}" onclick="speakWeatherSentence('${opt.id}')"><i data-lucide="volume-2" aria-hidden="true"></i></button>` : ``}
+            </div>`;
+          }).join(``)}
+        </div>
+      </div>
+    `}
+  `;
+}
+
+function speakWeatherSentence(id, includeLabel) {
+  const w = WEATHERS.find(function (item) { return item.id === id; });
+  if (!w) return;
+  speak(includeLabel ? `${w.label}. ${w.sentence}` : w.sentence);
+}
+
+function speakDialogueConv() {
+  const st = runtime.dialogue;
+  if (!st) return;
+  const w = WEATHERS.find(function (item) { return item.id === st.activeWeather; });
+  if (w) speak(`How is the weather? ${w.sentence}`);
+}
+
+function setDialogueWeather(id) {
+  const st = runtime.dialogue;
+  st.activeWeather = id;
+  const w = WEATHERS.find(function (item) { return item.id === id; });
+  if (w) speak(`How is the weather? ${w.sentence}`);
+  renderDialogue(document.getElementById(`stage-container`));
+  if (window.lucide) window.lucide.createIcons();
+}
+
+function pickDialogueAnswer(id) {
+  const st = runtime.dialogue;
+  if (st.answered) return;
+  const target = st.quizOrder[st.quizIdx];
+  if (id === target.id) {
+    st.answered = true;
+    st.quizScore++;
+    st.feedback = `Perfect! "${target.sentence}"`;
+    st.tone = `success`;
+    playSfx(`success`);
+    speak(`Great! ${target.sentence}`);
+    addStars(1);
+  } else {
+    st.feedback = `Try again! Look at the weather picture.`;
+    st.tone = `tryagain`;
+    playSfx(`tryagain`);
+    speak(`Try again!`);
+  }
+  renderDialogue(document.getElementById(`stage-container`));
+  if (window.lucide) window.lucide.createIcons();
+}
+
+function nextDialogueQuiz() {
+  const st = runtime.dialogue;
+  st.quizIdx++;
+  if (st.quizIdx < st.quizOrder.length) {
+    st.answered = false;
+    st.feedback = `Look at the weather picture and choose the correct answer!`;
+    st.tone = `neutral`;
+    st.options = makeOptions(st.quizOrder[st.quizIdx], 3);
+  } else {
+    markPageComplete(7);
+  }
+  renderDialogue(document.getElementById(`stage-container`));
+  if (window.lucide) window.lucide.createIcons();
+}
+
+/* --- ACTIVITY 1: DRESS FOR THE WEATHER --- */
+function initDress() {
+  runtime.dress = {
+    character: `rabbit`,
+    idx: 0,
+    worn: [],
+    celebrating: false,
+    feedback: `Drag clothes onto Pip — or tap any clothing item to wear it!`,
+    tone: `neutral`
+  };
+}
+
+function renderDressGame(el) {
+  if (!runtime.dress) initDress();
+  const st = runtime.dress;
+  const scen = DRESS_SCENARIOS[st.idx];
+  const wObj = WEATHERS.find(function (w) { return w.id === scen.weather; });
+  const promptText = appState.level === `kindergarten` ? scen.kinderPrompt : scen.prompt;
+
+  el.innerHTML = `
+    <div class="stage-header">
+      <div>
+        <p class="kicker">Activity 1 · Scenario ${st.idx + 1} of ${DRESS_SCENARIOS.length}</p>
+        <h2 class="stage-headline">Dress for the <em>Weather!</em></h2>
+        <p class="stage-lead">${promptText}</p>
+      </div>
+      <div style="display:flex; gap:var(--space-sm); flex-wrap:wrap; align-items:center;">
+        <button type="button" class="btn btn-primary" onclick="speakDressPrompt()">
+          <i data-lucide="volume-2" aria-hidden="true"></i>
+          <span>Hear Instruction</span>
+        </button>
+        <div class="segmented" role="group" aria-label="Choose character">
+          <button type="button" class="seg-btn ${st.character === `rabbit` ? `is-active` : ``}" onclick="switchDressChar('rabbit')">Rabbit</button>
+          <button type="button" class="seg-btn ${st.character === `bear` ? `is-active` : ``}" onclick="switchDressChar('bear')">Bear</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="feedback-banner is-${st.tone}">
+      <span>${st.feedback}</span>
+      ${st.celebrating ? `
+        <button type="button" class="btn btn-primary" onclick="nextDressScenario()">
+          ${st.idx < DRESS_SCENARIOS.length - 1 ? `Next Weather Day` : `Finish & Celebrate!`}
+        </button>
+      ` : ``}
+    </div>
+
+    <div class="dress-layout">
+      <div class="dress-stage" id="dress-dropzone"
+        ondragover="event.preventDefault(); this.classList.add('is-drag-over');"
+        ondragleave="this.classList.remove('is-drag-over');"
+        ondrop="event.preventDefault(); this.classList.remove('is-drag-over'); wearItem(event.dataTransfer.getData('text/plain'))">
+        <div style="display:flex; align-items:center; gap:var(--space-md); background:var(--surface-container-low); padding:var(--space-sm) var(--space-lg); border-radius:var(--rounded-full); box-shadow:var(--shadow-sky);">
+          ${renderWeatherSVG(wObj.id, 54)}
+          <strong style="font-size:1.15rem;">Today is ${wObj.label}!</strong>
+        </div>
+
+        <div class="${st.celebrating ? `anim-bob` : ``}">
+          ${renderCharacterSVG(st.character, st.worn, st.celebrating ? `happy` : (scen.weather === `cold` ? `shivering` : `happy`), 220)}
+        </div>
+
+        <div style="display:flex; gap:var(--space-xs); flex-wrap:wrap; justify-content:center;">
+          ${st.worn.length === 0
+            ? `<span class="page-pill">Drop or tap clothes here!</span>`
+            : st.worn.map(function (cid) {
+                const c = CLOTHES.find(function (x) { return x.id === cid; });
+                return `<span class="page-pill">${c ? c.name : cid}</span>`;
+              }).join(``)}
+        </div>
+      </div>
+
+      <div>
+        <p class="kicker">Wardrobe — Drag or Tap to Wear</p>
+        <div class="wardrobe-grid" style="margin-top:var(--space-sm);">
+          ${CLOTHES.map(function (c) {
+            const isWorn = st.worn.indexOf(c.id) !== -1;
+            return `<button type="button" class="cloth-card ${isWorn ? `is-worn` : ``}"
+              draggable="true"
+              ondragstart="event.dataTransfer.setData('text/plain', '${c.id}')"
+              onclick="wearItem('${c.id}')">
+              ${renderClothingSVG(c.id, 68)}
+              <strong>${c.name}</strong>
+            </button>`;
+          }).join(``)}
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function speakDressPrompt() {
+  const st = runtime.dress;
+  if (!st) return;
+  const scen = DRESS_SCENARIOS[st.idx];
+  speak(appState.level === `kindergarten` ? scen.kinderPrompt : scen.prompt);
+}
+
+function switchDressChar(species) {
+  if (!runtime.dress) return;
+  runtime.dress.character = species;
+  playSfx(`click`);
+  renderDressGame(document.getElementById(`stage-container`));
+  if (window.lucide) window.lucide.createIcons();
+}
+
+function wearItem(itemId) {
+  const st = runtime.dress;
+  if (!st || !itemId) return;
+  const scen = DRESS_SCENARIOS[st.idx];
+  const item = CLOTHES.find(function (c) { return c.id === itemId; });
+  if (!item) return;
+
+  if (st.worn.indexOf(itemId) !== -1) {
+    speak(`${item.name} is already on!`);
+    return;
+  }
+
+  if (scen.suitable.indexOf(itemId) !== -1) {
+    st.worn.push(itemId);
+    playSfx(`pop`);
+    speak(`Good choice! ${item.name}!`);
+    const requiredMet = scen.required.every(function (req) { return st.worn.indexOf(req) !== -1; });
+    if (requiredMet) {
+      st.celebrating = true;
+      st.feedback = `Hooray! Ready for the ${scen.weather} weather!`;
+      st.tone = `success`;
+      playSfx(`fanfare`);
+      speak(`Hooray! Great job! Ready to go outside!`);
+      addStars(2, st.idx === DRESS_SCENARIOS.length - 1 ? 8 : undefined);
+    } else {
+      st.feedback = `Nice! Added ${item.name}. What else should we wear?`;
+      st.tone = `neutral`;
+    }
+  } else {
+    st.feedback = `Hmm, a ${item.name} isn't right for ${scen.weather} weather. Try another!`;
+    st.tone = `tryagain`;
+    playSfx(`tryagain`);
+    speak(`Oops! Not for ${scen.weather} weather. Try again!`);
+  }
+  renderDressGame(document.getElementById(`stage-container`));
+  if (window.lucide) window.lucide.createIcons();
+}
+
+function nextDressScenario() {
+  const st = runtime.dress;
+  if (st.idx < DRESS_SCENARIOS.length - 1) {
+    st.idx++;
+    st.worn = [];
+    st.celebrating = false;
+    st.feedback = `Let's dress for the next weather!`;
+    st.tone = `neutral`;
+    const nextScen = DRESS_SCENARIOS[st.idx];
+    speak(appState.level === `kindergarten` ? nextScen.kinderPrompt : nextScen.prompt);
+  } else {
+    markPageComplete(8);
+    st.idx = 0;
+    st.worn = [];
+    st.celebrating = false;
+    st.feedback = `All 5 days complete! Play again or click Next for Pop the Weather!`;
+    st.tone = `success`;
+  }
+  renderDressGame(document.getElementById(`stage-container`));
+  if (window.lucide) window.lucide.createIcons();
+}
+
+/* --- ACTIVITY 2: POP THE WEATHER --- */
+let popTimerHandle = null;
+function clearPopTimer() {
+  if (popTimerHandle) {
+    clearInterval(popTimerHandle);
+    popTimerHandle = null;
+  }
+}
+
+function initPop() {
+  runtime.pop = {
+    mode: `A`,
+    round: 1,
+    score: 0,
+    target: null,
+    bubbles: [],
+    feedback: `Choose a mode or tap the matching weather bubble!`,
+    tone: `neutral`,
+    timeLeft: 10
+  };
+  spawnPopRound();
+}
+
+function spawnPopRound() {
+  clearPopTimer();
+  const st = runtime.pop;
+  if (!st) return;
+  const count = st.round <= 2 ? 2 : (st.round <= 4 ? 3 : (st.round <= 7 ? 4 : 6));
+  const pool = shuffle(WEATHERS).slice(0, count);
+  st.target = pool[0];
+
+  const cols = count <= 3 ? count : 3;
+  const positions = [];
+  for (let i = 0; i < count; i++) {
+    const col = i % cols;
+    const row = Math.floor(i / cols);
+    const leftPct = 8 + col * (76 / cols) + Math.floor(Math.random() * 8);
+    const topPct = 10 + row * 44 + Math.floor(Math.random() * 10);
+    positions.push({ left: Math.min(76, leftPct), top: Math.min(62, topPct) });
+  }
+  const shuffledPos = shuffle(positions);
+  st.bubbles = pool.map(function (w, i) {
+    return { weather: w, left: shuffledPos[i].left, top: shuffledPos[i].top, popped: false };
+  });
+
+  if (st.mode === `A`) {
+    speak(`Touch the ${st.target.label} weather!`);
+  } else if (st.mode === `C`) {
+    speak(`Quick! Touch ${st.target.label}!`);
+    st.timeLeft = 10;
+    popTimerHandle = setInterval(function () {
+      if (!runtime.pop || PAGES[appState.currentPage].id !== `pop`) {
+        clearPopTimer();
+        return;
+      }
+      if (runtime.pop.timeLeft > 0) {
+        runtime.pop.timeLeft--;
+        const tEl = document.getElementById(`pop-timer-val`);
+        if (tEl) tEl.textContent = `${runtime.pop.timeLeft}s`;
+      } else {
+        clearPopTimer();
+      }
+    }, 1000);
+  }
+}
+
+function renderPopGame(el) {
+  if (!runtime.pop) initPop();
+  const st = runtime.pop;
+
+  el.innerHTML = `
+    <div class="stage-header">
+      <div>
+        <p class="kicker">Activity 2 · Round ${st.round} · Best Score: ${appState.popBestScore}</p>
+        <h2 class="stage-headline">Pop the <em>Weather!</em></h2>
+        <p class="stage-lead">
+          ${st.mode === `A` ? `Mode A (Listen and Pop): Listen and tap the matching weather bubble!` :
+            (st.mode === `B` ? `Mode B (Find the Weather): Clue — "${st.target.clue}"` :
+            `Mode C (Listen and React): Listen and pop the icon fast for bonus points!`)}
+        </p>
+      </div>
+      <div style="display:flex; gap:var(--space-sm); flex-wrap:wrap; align-items:center;">
+        <span class="star-pill">Score: ${st.score}</span>
+        ${st.mode === `C` ? `<span class="page-pill">Bonus Time: <span id="pop-timer-val">${st.timeLeft}s</span></span>` : ``}
+        <button type="button" class="btn btn-primary" onclick="speak('Touch the ${st.target.label} weather!')">
+          <i data-lucide="volume-2" aria-hidden="true"></i>
+          <span>Hear Target</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="segmented" role="group" aria-label="Game Modes" style="align-self:flex-start; flex-wrap:wrap;">
+      <button type="button" class="seg-btn ${st.mode === `A` ? `is-active` : ``}" onclick="setPopMode('A')">Mode A: Listen &amp; Pop</button>
+      <button type="button" class="seg-btn ${st.mode === `B` ? `is-active` : ``}" onclick="setPopMode('B')">Mode B: Find the Weather</button>
+      <button type="button" class="seg-btn ${st.mode === `C` ? `is-active` : ``}" onclick="setPopMode('C')">Mode C: Listen &amp; React</button>
+    </div>
+
+    <div class="feedback-banner is-${st.tone}">
+      <span>${st.feedback}</span>
+      ${st.mode === `B` ? `<span class="page-pill">Clue: ${st.target.clue}</span>` : ``}
+    </div>
+
+    <div class="pop-arena">
+      ${st.bubbles.map(function (b, idx) {
+        return `<button type="button" class="pop-bubble ${b.popped ? `is-popped` : ``}"
+          style="left:${b.left}%; top:${b.top}%; animation-delay:${(idx * 0.25).toFixed(2)}s;"
+          onclick="tapPopBubble('${b.weather.id}', this)"
+          aria-label="${b.weather.label}">
+          ${renderWeatherSVG(b.weather.id, 66)}
+          ${appState.level === `elementary` ? `<span style="font-size:0.75rem; font-weight:800; color:var(--on-surface);">${b.weather.label}</span>` : ``}
+        </button>`;
+      }).join(``)}
+    </div>
+  `;
+}
+
+function setPopMode(mode) {
+  if (!runtime.pop) initPop();
+  runtime.pop.mode = mode;
+  runtime.pop.round = 1;
+  runtime.pop.feedback = mode === `B` ? `Read or hear the clue and pop the weather!` : `Listen and touch the weather bubble!`;
+  runtime.pop.tone = `neutral`;
+  spawnPopRound();
+  renderPopGame(document.getElementById(`stage-container`));
+  if (window.lucide) window.lucide.createIcons();
+}
+
+function tapPopBubble(id, btn) {
+  const st = runtime.pop;
+  if (!st || !st.target) return;
+  if (id === st.target.id) {
+    clearPopTimer();
+    if (btn) btn.classList.add(`is-popped`);
+    const bonus = st.mode === `C` && st.timeLeft > 4 ? 2 : 1;
+    st.score += bonus;
+    if (st.score > appState.popBestScore) appState.popBestScore = st.score;
+    st.round++;
+    st.feedback = `POP! Great job! It's ${st.target.label}! (+${bonus})`;
+    st.tone = `success`;
+    playSfx(`pop`);
+    speak(`Great job! ${st.target.sentence}`);
+    addStars(1, st.round >= 5 ? 9 : undefined);
+    setTimeout(function () {
+      if (PAGES[appState.currentPage].id !== `pop`) return;
+      spawnPopRound();
+      renderPopGame(document.getElementById(`stage-container`));
+      if (window.lucide) window.lucide.createIcons();
+    }, 550);
+  } else {
+    st.feedback = `Oops! Try again! Find the ${st.mode === `B` ? `matching weather` : `spoken weather`}.`;
+    st.tone = `tryagain`;
+    playSfx(`tryagain`);
+    speak(`Try again!`);
+    const banner = document.querySelector(`.feedback-banner`);
+    if (banner) {
+      banner.className = `feedback-banner is-tryagain`;
+      banner.querySelector(`span`).textContent = st.feedback;
+    }
+  }
+}
+
+/* --- ACTIVITY 3: CHOOSE YOUR OWN ADVENTURE ("Rabbit's Weather Adventure") --- */
+const STORY_CHAPTERS = [
+  {
+    id: `ch1`,
+    title: `Chapter 1: A Sunny Morning`,
+    sceneClass: `story-scene-sunny`,
+    weather: `sunny`,
+    narration: `Good morning! It's sunny today! Rabbit wants to visit the park.`,
+    question: `What should Rabbit wear?`,
+    choices: [
+      { id: `sunglasses`, label: `Sunglasses`, correct: true,  wear: [`sunglasses`], reaction: `Cool! Rabbit wears sunglasses and feels ready for the sunny park!` },
+      { id: `raincoat`,   label: `Raincoat`,   correct: false, wear: [`raincoat`],   reaction: `Whoa! It's too warm in a raincoat on a sunny morning! Let's try sunglasses!` },
+      { id: `scarf`,      label: `Scarf`,      correct: false, wear: [`scarf`],      reaction: `Phew! A warm scarf is too hot for a sunny day! Try sunglasses!` }
+    ]
+  },
+  {
+    id: `ch2`,
+    title: `Chapter 2: Suddenly, It's Rainy!`,
+    sceneClass: `story-scene-rainy`,
+    weather: `rainy`,
+    narration: `Oh no! Dark clouds appear and it's raining!`,
+    question: `What should Rabbit take?`,
+    choices: [
+      { id: `umbrella`,   label: `Umbrella`,   correct: true,  wear: [`sunglasses`, `umbrella`], reaction: `Pop! Rabbit opens a bright umbrella and stays nice and dry!` },
+      { id: `sunglasses`, label: `Sunglasses`, correct: false, wear: [`sunglasses`],             reaction: `Splash! Sunglasses don't stop the rain! Rabbit needs an umbrella!` },
+      { id: `tshirt`,     label: `T-shirt`,    correct: false, wear: [`tshirt`],                 reaction: `Drip, drop! A T-shirt gets soaked in the rain! Let's open an umbrella!` }
+    ]
+  },
+  {
+    id: `ch3`,
+    title: `Chapter 3: It's Windy!`,
+    sceneClass: `story-scene-windy`,
+    weather: `windy`,
+    narration: `Whoosh! Wow! It's windy! Rabbit's hat flies into the air!`,
+    question: `What is happening?`,
+    choices: [
+      { id: `wind`,  label: `The wind is blowing.`, correct: true,  wear: [`hat`], reaction: `Yes! The wind is blowing! Rabbit leaps up and catches the hat!` },
+      { id: `snow`,  label: `It's snowing.`,        correct: false, wear: [],      reaction: `Look at the flying leaves — there's no snow! Try again!` },
+      { id: `sunny`, label: `It's sunny.`,          correct: false, wear: [],      reaction: `Look at the bending trees! The wind is blowing strongly!` }
+    ]
+  },
+  {
+    id: `ch4`,
+    title: `Chapter 4: It's Cold!`,
+    sceneClass: `story-scene-cold`,
+    weather: `cold`,
+    narration: `Brrr! Rabbit arrives at the park, and now it's cold!`,
+    question: `What should Rabbit wear?`,
+    choices: [
+      { id: `jacket`,     label: `Jacket`,     correct: true,  wear: [`hat`, `jacket`], reaction: `Cozy! Rabbit zips up a warm jacket and feels wonderful!` },
+      { id: `swimsuit`,   label: `Swimsuit`,   correct: false, wear: [`tshirt`],        reaction: `Brrr! A swimsuit is freezing in cold weather! Put on a jacket!` },
+      { id: `sunglasses`, label: `Sunglasses`, correct: false, wear: [`sunglasses`],    reaction: `Chilly! Sunglasses don't keep Rabbit warm. Try the jacket!` }
+    ]
+  },
+  {
+    id: `ch5`,
+    title: `Chapter 5: The Rainbow Surprise`,
+    sceneClass: `story-scene-rainbow`,
+    weather: `sunny`,
+    narration: `Look! The rain stops and a beautiful rainbow appears over the park!`,
+    question: `Tap the 4 weathers Rabbit met today to light up the rainbow!`,
+    reviewWeathers: [`sunny`, `rainy`, `windy`, `cold`]
+  }
+];
+
+function initStory() {
+  runtime.story = {
+    chapterIdx: 0,
+    worn: [],
+    mood: `happy`,
+    reactionText: STORY_CHAPTERS[0].narration,
+    canAdvance: false,
+    rainbowFound: []
+  };
+}
+
+function renderStoryGame(el) {
+  if (!runtime.story) initStory();
+  const st = runtime.story;
+  const ch = STORY_CHAPTERS[st.chapterIdx];
+  const isFinal = ch.id === `ch5`;
+  const allRainbowLit = isFinal && st.rainbowFound.length === 4;
+
+  el.innerHTML = `
+    <div class="stage-header">
+      <div>
+        <p class="kicker">Activity 3 · Interactive Storybook · Chapter ${st.chapterIdx + 1} of 5</p>
+        <h2 class="stage-headline">Rabbit's Weather <em>Adventure</em></h2>
+        <p class="stage-lead">${ch.title}</p>
+      </div>
+      <div style="display:flex; gap:var(--space-sm); flex-wrap:wrap;">
+        <button type="button" class="btn btn-primary" onclick="speakStoryChapter()">
+          <i data-lucide="volume-2" aria-hidden="true"></i>
+          <span>Replay Narration</span>
+        </button>
+        <button type="button" class="btn btn-soft" onclick="initStory(); renderCurrentPage();">
+          <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+          <span>Replay Story</span>
+        </button>
+      </div>
+    </div>
+
+    <div style="display:flex; gap:var(--space-xs); flex-wrap:wrap;">
+      ${STORY_CHAPTERS.map(function (c, i) {
+        return `<span class="page-pill" style="${i === st.chapterIdx ? `background:var(--primary); color:var(--on-primary);` : ``}">Ch ${i + 1}</span>`;
+      }).join(``)}
+    </div>
+
+    <div class="story-canvas ${ch.sceneClass}">
+      <div style="display:flex; flex-direction:column; align-items:center; gap:var(--space-sm);">
+        <div style="display:flex; gap:var(--space-md); align-items:center;">
+          ${renderWeatherSVG(ch.weather, 92)}
+          ${isFinal ? `
+            <svg width="110" height="72" viewBox="0 0 110 72" aria-hidden="true">
+              <path d="M10 66 A45 45 0 0 1 100 66" fill="none" stroke="var(--rainbow-1)" stroke-width="6" opacity="${st.rainbowFound.length >= 1 ? 1 : 0.2}"/>
+              <path d="M17 66 A38 38 0 0 1 93 66" fill="none" stroke="var(--rainbow-3)" stroke-width="6" opacity="${st.rainbowFound.length >= 2 ? 1 : 0.2}"/>
+              <path d="M24 66 A31 31 0 0 1 86 66" fill="none" stroke="var(--rainbow-4)" stroke-width="6" opacity="${st.rainbowFound.length >= 3 ? 1 : 0.2}"/>
+              <path d="M31 66 A24 24 0 0 1 79 66" fill="none" stroke="var(--rainbow-5)" stroke-width="6" opacity="${st.rainbowFound.length >= 4 ? 1 : 0.2}"/>
+            </svg>` : ``}
+        </div>
+        <div class="anim-bob">
+          ${renderCharacterSVG(`rabbit`, st.worn, st.mood, 195)}
+        </div>
+      </div>
+
+      <div class="story-dialogue-box">
+        <p style="margin:0; font-weight:800; font-size:1.25rem; color:var(--primary);">${ch.narration}</p>
+        <p style="margin:0; font-weight:700;">${st.reactionText}</p>
+        <p style="margin:0; font-weight:800; color:var(--secondary);">${ch.question}</p>
+
+        ${!isFinal ? `
+          <div style="display:flex; gap:var(--space-sm); flex-wrap:wrap;">
+            ${ch.choices.map(function (c) {
+              return `<button type="button" class="btn btn-soft" onclick="pickStoryChoice('${c.id}')">
+                <span>${c.label}</span>
+              </button>`;
+            }).join(``)}
+          </div>
+          ${st.canAdvance ? `
+            <button type="button" class="btn btn-primary" onclick="advanceStoryChapter()">
+              <span>Continue to Chapter ${st.chapterIdx + 2}</span>
+              <i data-lucide="arrow-right" aria-hidden="true"></i>
+            </button>
+          ` : ``}
+        ` : `
+          <div style="display:flex; gap:var(--space-sm); flex-wrap:wrap;">
+            ${ch.reviewWeathers.map(function (wid) {
+              const lit = st.rainbowFound.indexOf(wid) !== -1;
+              const wObj = WEATHERS.find(function (x) { return x.id === wid; });
+              return `<button type="button" class="btn ${lit ? `btn-positive` : `btn-soft`}" onclick="tapRainbowWeather('${wid}')">
+                <span>${wObj.label} ${lit ? `★` : ``}</span>
+              </button>`;
+            }).join(``)}
+          </div>
+          ${allRainbowLit ? `
+            <div class="feedback-banner is-success">
+              <span>You completed Rabbit's Weather Adventure!</span>
+              <button type="button" class="btn btn-primary" onclick="initStory(); renderCurrentPage();">Replay Adventure</button>
+            </div>
+          ` : ``}
+        `}
+      </div>
+    </div>
+  `;
+}
+
+function speakStoryChapter() {
+  const st = runtime.story;
+  if (!st) return;
+  const ch = STORY_CHAPTERS[st.chapterIdx];
+  speak(`${ch.narration} ${ch.question}`);
+}
+
+function pickStoryChoice(choiceId) {
+  const st = runtime.story;
+  const ch = STORY_CHAPTERS[st.chapterIdx];
+  const choice = ch.choices.find(function (c) { return c.id === choiceId; });
+  if (!choice) return;
+  st.worn = choice.wear;
+  st.reactionText = choice.reaction;
+  if (choice.correct) {
+    st.mood = `happy`;
+    st.canAdvance = true;
+    playSfx(`success`);
+    speak(choice.reaction);
+    addStars(1);
+  } else {
+    st.mood = ch.weather === `cold` ? `shivering` : `surprised`;
+    playSfx(`tryagain`);
+    speak(choice.reaction);
+  }
+  renderStoryGame(document.getElementById(`stage-container`));
+  if (window.lucide) window.lucide.createIcons();
+}
+
+function advanceStoryChapter() {
+  const st = runtime.story;
+  if (st.chapterIdx < STORY_CHAPTERS.length - 1) {
+    st.chapterIdx++;
+    const nextCh = STORY_CHAPTERS[st.chapterIdx];
+    st.reactionText = nextCh.narration;
+    st.canAdvance = false;
+    st.mood = nextCh.weather === `cold` ? `shivering` : `happy`;
+    if (st.chapterIdx > appState.storyBestChapter) appState.storyBestChapter = st.chapterIdx;
+    speak(`${nextCh.narration} ${nextCh.question}`);
+    renderStoryGame(document.getElementById(`stage-container`));
+    if (window.lucide) window.lucide.createIcons();
+  }
+}
+
+function tapRainbowWeather(wid) {
+  const st = runtime.story;
+  if (st.rainbowFound.indexOf(wid) === -1) {
+    st.rainbowFound.push(wid);
+    playSfx(`pop`);
+    speak(`It was ${wid}!`);
+    if (st.rainbowFound.length === 4) {
+      playSfx(`fanfare`);
+      speak(`Look! A beautiful rainbow! You finished Rabbit's Weather Adventure!`);
+      addStars(3, 10);
+    }
+    renderStoryGame(document.getElementById(`stage-container`));
+    if (window.lucide) window.lucide.createIcons();
+  }
+}
+
+/* --- STAGE 9: THE WEATHER CHALLENGE (FINAL REVIEW) --- */
+function initChallenge() {
+  const pool = shuffle(WEATHERS);
+  const items = [
+    { type: `picture`,  target: pool[0], options: makeOptions(pool[0], 3) },
+    { type: `listen`,   target: pool[1], options: makeOptions(pool[1], 4) },
+    { type: `sound`,    target: SOUND_ITEMS[0], options: shuffle(SOUND_ITEMS).slice(0, 4) },
+    { type: `wordpic`,  target: pool[2], options: makeOptions(pool[2], 3) },
+    { type: `sentence`, target: pool[3], options: makeOptions(pool[3], 3) },
+    { type: `picture`,  target: pool[4], options: makeOptions(pool[4], 3) }
+  ];
+  runtime.challenge = {
+    items: items,
+    idx: 0,
+    score: 0,
+    answered: false,
+    feedback: `Answer all 6 mixed challenges to become a Weather Superstar!`,
+    tone: `neutral`
+  };
+}
+
+function renderFinalChallenge(el) {
+  if (!runtime.challenge) initChallenge();
+  const st = runtime.challenge;
+
+  if (st.idx >= st.items.length) {
+    markPageComplete(11);
+    el.innerHTML = `
+      <div class="stage-header">
+        <div>
+          <p class="kicker">Stage 9 Complete!</p>
+          <h2 class="display-headline">YOU ARE A WEATHER <em>SUPERSTAR!</em></h2>
+          <p class="stage-lead">You scored ${st.score} out of ${st.items.length} on the Final Weather Challenge!</p>
+        </div>
+        <div style="display:flex; gap:var(--space-sm); flex-wrap:wrap;">
+          <button type="button" class="btn btn-soft" onclick="runtime.challenge=null; renderCurrentPage();">Play Again</button>
+          <button type="button" class="btn btn-primary" onclick="nextPage()">Play the Board Game!</button>
+        </div>
+      </div>
+      <div class="card-grid">
+        ${WEATHERS.map(function (w) {
+          return `<div class="sticker-card is-clickable" onclick="speakWeatherSentence('${w.id}', true)">
+            ${renderWeatherSVG(w.id, 96)}
+            <strong>${w.word}</strong>
+            <span style="color:var(--primary); font-weight:700;">${w.sentence}</span>
+          </div>`;
+        }).join(``)}
+      </div>
+    `;
+    return;
+  }
+
+  const q = st.items[st.idx];
+  let promptBlock = ``;
+  let choicesBlock = ``;
+
+  if (q.type === `picture`) {
+    promptBlock = `<div class="sticker-card">${renderWeatherSVG(q.target.id, 150)}<strong>How's the weather?</strong></div>`;
+    choicesBlock = q.options.map(function (o) {
+      return `<button type="button" class="btn btn-secondary" onclick="answerChallenge('${o.id}')">${o.word}</button>`;
+    }).join(``);
+  } else if (q.type === `listen`) {
+    promptBlock = `<button type="button" class="btn btn-primary" onclick="speak('${q.target.label}')"><i data-lucide="volume-2" aria-hidden="true"></i><span>Listen &amp; Find: Play Word</span></button>`;
+    choicesBlock = q.options.map(function (o) {
+      return `<button type="button" class="sticker-card is-clickable" onclick="answerChallenge('${o.id}')">${renderWeatherSVG(o.id, 100)}</button>`;
+    }).join(``);
+  } else if (q.type === `sound`) {
+    promptBlock = `<button type="button" class="btn btn-primary" onclick="playWeatherSound('${q.target.id}')"><i data-lucide="headphones" aria-hidden="true"></i><span>Sound Check: What can you hear?</span></button>`;
+    choicesBlock = q.options.map(function (o) {
+      return `<button type="button" class="sticker-card is-clickable" onclick="answerChallenge('${o.id}')">${renderWeatherSVG(o.id, 100)}<strong>${o.label}</strong></button>`;
+    }).join(``);
+  } else if (q.type === `wordpic`) {
+    promptBlock = `<div class="sticker-card"><strong style="font-size:1.8rem; color:var(--primary);">${q.target.word}</strong><span>Find the matching picture!</span></div>`;
+    choicesBlock = q.options.map(function (o) {
+      return `<button type="button" class="sticker-card is-clickable" onclick="answerChallenge('${o.id}')">${renderWeatherSVG(o.id, 100)}</button>`;
+    }).join(``);
+  } else {
+    promptBlock = `<div class="sticker-card">${renderWeatherSVG(q.target.id, 140)}<strong>Choose the right sentence:</strong></div>`;
+    choicesBlock = q.options.map(function (o) {
+      return `<button type="button" class="btn btn-secondary" onclick="answerChallenge('${o.id}')">${o.sentence}</button>`;
+    }).join(``);
+  }
+
+  el.innerHTML = `
+    <div class="stage-header">
+      <div>
+        <p class="kicker">Stage 9 · Challenge ${st.idx + 1} of ${st.items.length}</p>
+        <h2 class="stage-headline">The Weather <em>Challenge</em></h2>
+      </div>
+      <span class="star-pill">Score: ${st.score}</span>
+    </div>
+
+    <div class="feedback-banner is-${st.tone}">
+      <span>${st.feedback}</span>
+      ${st.answered ? `<button type="button" class="btn btn-primary" onclick="nextChallengeQ()">Next Challenge</button>` : ``}
+    </div>
+
+    <div style="display:flex; flex-direction:column; align-items:center; gap:var(--space-lg);">
+      ${promptBlock}
+      <div style="display:flex; gap:var(--space-md); flex-wrap:wrap; justify-content:center;">
+        ${choicesBlock}
+      </div>
+    </div>
+  `;
+}
+
+function answerChallenge(id) {
+  const st = runtime.challenge;
+  if (!st || st.answered) return;
+  const q = st.items[st.idx];
+  if (id === q.target.id) {
+    st.answered = true;
+    st.score++;
+    st.feedback = `Awesome! ${q.target.sentence}`;
+    st.tone = `success`;
+    playSfx(`success`);
+    speak(`Awesome! ${q.target.sentence}`);
+    addStars(2, st.idx === st.items.length - 1 ? 11 : undefined);
+    if (st.idx === st.items.length - 1) playSfx(`fanfare`);
+  } else {
+    st.feedback = `Nice try! Let's check again.`;
+    st.tone = `tryagain`;
+    playSfx(`tryagain`);
+    speak(`Try again!`);
+  }
+  renderFinalChallenge(document.getElementById(`stage-container`));
+  if (window.lucide) window.lucide.createIcons();
+}
+
+function nextChallengeQ() {
+  const st = runtime.challenge;
+  st.idx++;
+  if (st.idx < st.items.length) {
+    st.answered = false;
+    st.feedback = `Next challenge! You can do it!`;
+    st.tone = `neutral`;
+  }
+  renderFinalChallenge(document.getElementById(`stage-container`));
+  if (window.lucide) window.lucide.createIcons();
+}
+
+/* --- STAGE 10: WEATHER ADVENTURE BOARD GAME --- */
+const BOARD_TILES = Array.from({ length: 28 }, function (_, i) {
+  const num = i + 1;
+  if (num === 1)  return { num: 1,  type: `start`,   label: `START` };
+  if (num === 28) return { num: 28, type: `finish`,  label: `FINISH` };
+  if ([5, 16, 23].indexOf(num) !== -1) return { num: num, type: `rainbow`, label: `Rainbow +2` };
+  if ([3, 11, 20].indexOf(num) !== -1) return { num: num, type: `sunny`,   label: `Sunny +2★` };
+  if ([7, 18].indexOf(num) !== -1)     return { num: num, type: `rainy`,   label: `Rainy!` };
+  if ([9, 22].indexOf(num) !== -1)     return { num: num, type: `windy`,   label: `Windy +1` };
+  if ([13, 25].indexOf(num) !== -1)    return { num: num, type: `cloudy`,  label: `Cloudy` };
+  if ([15, 26].indexOf(num) !== -1)    return { num: num, type: `storm`,   label: `Storm!` };
+  return { num: num, type: `normal`, label: WEATHERS[i % WEATHERS.length].label };
+});
+
+function initBoard() {
+  runtime.board = {
+    started: false,
+    playerCount: 2,
+    teacherMode: false,
+    players: [
+      { id: 0, name: `Pip (Pink)`,    pos: 0, stars: 0, challenges: 0, badge: `P` },
+      { id: 1, name: `Barnaby (Grape)`, pos: 0, stars: 0, challenges: 0, badge: `B` },
+      { id: 2, name: `Sunny (Amber)`,  pos: 0, stars: 0, challenges: 0, badge: `S` },
+      { id: 3, name: `Cloudy (Sky)`,   pos: 0, stars: 0, challenges: 0, badge: `C` }
+    ],
+    turn: 0,
+    dice: 1,
+    rolling: false,
+    moving: false,
+    challenge: null,
+    winner: null,
+    log: `Choose 1–4 players and click Roll Dice to race to Sunshine Castle!`
+  };
+}
+
+function renderBoardGame(el) {
+  if (!runtime.board) initBoard();
+  const st = runtime.board;
+  const activePlayers = st.players.slice(0, st.playerCount);
+
+  if (st.winner !== null) {
+    const winP = st.players[st.winner];
+    markPageComplete(12);
+    el.innerHTML = `
+      <div class="stage-header">
+        <div>
+          <p class="kicker">Board Game Champion!</p>
+          <h2 class="display-headline">YOU ARE A WEATHER <em>CHAMPION!</em></h2>
+          <p class="stage-lead">${winP.name} reached Sunshine Castle with ${winP.stars} stars and ${winP.challenges} completed challenges!</p>
+        </div>
+        <button type="button" class="btn btn-primary" onclick="initBoard(); renderCurrentPage();">Play Board Game Again</button>
+      </div>
+      <div class="card-grid">
+        ${WEATHERS.map(function (w) {
+          return `<div class="sticker-card">${renderWeatherSVG(w.id, 90)}<strong>${w.word}</strong></div>`;
+        }).join(``)}
+      </div>
+    `;
+    return;
+  }
+
+  const curPlayer = activePlayers[st.turn % activePlayers.length];
+
+  el.innerHTML = `
+    <div class="stage-header">
+      <div>
+        <p class="kicker">Interactive Weather Board Game</p>
+        <h2 class="stage-headline">Race to the <em>Sunshine!</em></h2>
+        <p class="stage-lead">Roll the dice, land on special weather tiles, and solve challenges to reach Tile 28!</p>
+      </div>
+      <div style="display:flex; gap:var(--space-sm); flex-wrap:wrap; align-items:center;">
+        <div class="segmented" role="group" aria-label="Number of players">
+          ${[1, 2, 3, 4].map(function (n) {
+            return `<button type="button" class="seg-btn ${st.playerCount === n ? `is-active` : ``}" onclick="setBoardPlayers(${n})">${n}P</button>`;
+          }).join(``)}
+        </div>
+        <button type="button" class="btn ${st.teacherMode ? `btn-primary` : `btn-soft`}" onclick="toggleBoardTeacher()">
+          <span>Teacher Mode: ${st.teacherMode ? `On` : `Off`}</span>
+        </button>
+        <button type="button" class="btn btn-soft" onclick="initBoard(); renderCurrentPage();">Restart Board</button>
+      </div>
+    </div>
+
+    <div class="board-layout">
+      <div class="board-grid">
+        ${BOARD_TILES.map(function (t, idx) {
+          const here = activePlayers.filter(function (p) { return p.pos === idx; });
+          return `<div class="board-tile tile-${t.type}">
+            <span class="tile-num">${t.num}</span>
+            <span class="tile-tag">${t.label}</span>
+            <div class="token-row">
+              ${here.map(function (p) {
+                return `<span class="player-token token-c${p.id}" title="${p.name}">${p.badge}</span>`;
+              }).join(``)}
+            </div>
+          </div>`;
+        }).join(``)}
+      </div>
+
+      <div class="board-sidebar">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:var(--space-md);">
+          <div class="dice-face ${st.rolling ? `is-rolling` : ``}" id="board-dice">${st.dice}</div>
+          <button type="button" class="btn btn-primary" style="flex:1;"
+            onclick="rollBoardDice()"
+            ${st.rolling || st.moving || st.challenge ? `disabled` : ``}>
+            <i data-lucide="dices" aria-hidden="true"></i>
+            <span>${st.rolling ? `Rolling...` : `ROLL DICE`}</span>
+          </button>
+        </div>
+
+        <div class="feedback-banner is-neutral" style="font-size:0.95rem;">
+          <span>${st.log}</span>
+        </div>
+
+        ${st.challenge ? renderBoardChallengeCard(st.challenge) : ``}
+
+        <div>
+          <p class="kicker">Players (Turn: ${curPlayer.name})</p>
+          <div style="display:flex; flex-direction:column; gap:var(--space-xs); margin-top:var(--space-xs);">
+            ${activePlayers.map(function (p, i) {
+              return `<div class="player-row ${i === st.turn % activePlayers.length ? `is-turn` : ``}">
+                <div style="display:flex; align-items:center; gap:var(--space-sm);">
+                  <span class="player-token token-c${p.id}">${p.badge}</span>
+                  <strong>${p.name}</strong>
+                </div>
+                <span style="font-weight:700;">Tile ${p.pos + 1} · ${p.stars}★</span>
+              </div>`;
+            }).join(``)}
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function setBoardPlayers(n) {
+  initBoard();
+  runtime.board.playerCount = n;
+  renderBoardGame(document.getElementById(`stage-container`));
+  if (window.lucide) window.lucide.createIcons();
+}
+
+function toggleBoardTeacher() {
+  runtime.board.teacherMode = !runtime.board.teacherMode;
+  renderBoardGame(document.getElementById(`stage-container`));
+  if (window.lucide) window.lucide.createIcons();
+}
+
+function rollBoardDice() {
+  const st = runtime.board;
+  if (st.rolling || st.moving || st.challenge) return;
+  st.rolling = true;
+  playSfx(`dice`);
+  renderBoardGame(document.getElementById(`stage-container`));
+  if (window.lucide) window.lucide.createIcons();
+
+  setTimeout(function () {
+    const roll = Math.floor(Math.random() * 6) + 1;
+    st.dice = roll;
+    st.rolling = false;
+    st.moving = true;
+    const activePlayers = st.players.slice(0, st.playerCount);
+    const p = activePlayers[st.turn % activePlayers.length];
+    const targetPos = Math.min(27, p.pos + roll);
+    st.log = `${p.name} rolled a ${roll}! Moving forward...`;
+    speak(`${p.name} rolled ${roll}!`);
+
+    const stepTimer = setInterval(function () {
+      if (p.pos < targetPos) {
+        p.pos++;
+        playSfx(`click`);
+        renderBoardGame(document.getElementById(`stage-container`));
+      } else {
+        clearInterval(stepTimer);
+        st.moving = false;
+        handleTileLanding(p);
+      }
+    }, 220);
+  }, 500);
+}
+
+function handleTileLanding(p) {
+  const st = runtime.board;
+  const tile = BOARD_TILES[p.pos];
+
+  if (p.pos >= 27) {
+    st.winner = p.id;
+    playSfx(`fanfare`);
+    speak(`Hooray! ${p.name} is the Weather Champion!`);
+    addStars(5, 12);
+    renderBoardGame(document.getElementById(`stage-container`));
+    return;
+  }
+
+  if (tile.type === `rainbow`) {
+    p.pos = Math.min(27, p.pos + 2);
+    st.log = `Rainbow Tile! ${p.name} zooms forward 2 extra spaces to Tile ${p.pos + 1}!`;
+    playSfx(`success`);
+    speak(`Rainbow tile! Move forward two spaces!`);
+  } else if (tile.type === `sunny`) {
+    p.stars += 2;
+    addStars(2);
+    st.log = `Sunny Tile! ${p.name} earns 2 bonus stars!`;
+    playSfx(`success`);
+    speak(`Sunny tile! Two bonus stars!`);
+  } else if (tile.type === `windy`) {
+    p.pos = Math.min(27, p.pos + 1);
+    st.log = `Windy Tile! A breeze pushes ${p.name} forward 1 space!`;
+    playSfx(`pop`);
+    speak(`Windy tile! Move forward one space!`);
+  } else if (tile.type === `rainy`) {
+    st.log = `Rainy Tile! Complete an additional weather challenge for a bonus star!`;
+    speak(`Rainy tile! Extra weather challenge!`);
+  } else if (tile.type === `storm`) {
+    st.log = `Storm Tile! Complete this challenge before continuing!`;
+    speak(`Storm tile! Solve the challenge!`);
+  } else if (tile.type === `cloudy`) {
+    st.log = `Cloudy Tile! Listen to the weather word and find it!`;
+  }
+
+  if (p.pos >= 27) {
+    st.winner = p.id;
+    playSfx(`fanfare`);
+    addStars(5, 12);
+    renderBoardGame(document.getElementById(`stage-container`));
+    return;
+  }
+
+  st.challenge = makeBoardChallenge(tile.type, tile.type === `rainy`);
+  if (st.challenge.type === `missing`) {
+    setTimeout(function () {
+      if (runtime.board && runtime.board.challenge && runtime.board.challenge.type === `missing` && !runtime.board.challenge.missingHidden) {
+        runtime.board.challenge.missingHidden = true;
+        renderBoardGame(document.getElementById(`stage-container`));
+        if (window.lucide) window.lucide.createIcons();
+      }
+    }, 2200);
+  }
+  renderBoardGame(document.getElementById(`stage-container`));
+  if (window.lucide) window.lucide.createIcons();
+}
+
+function makeBoardChallenge(tileType, extraAfter) {
+  const types = tileType === `cloudy` ? [`listen`] : [`guess`, `listen`, `wordpic`, `sentence`, `say`, `missing`, `unscramble`];
+  const type = types[Math.floor(Math.random() * types.length)];
+  const target = WEATHERS[Math.floor(Math.random() * WEATHERS.length)];
+  const options = makeOptions(target, type === `missing` ? 4 : 3);
+  return {
+    type: type,
+    target: target,
+    options: options,
+    missingHidden: type === `missing` ? false : true,
+    scrambled: shuffle(target.word.split(``)),
+    unscrambleAttempt: ``,
+    extraAfter: Boolean(extraAfter)
+  };
+}
+
+function renderBoardChallengeCard(ch) {
+  const st = runtime.board;
+  if (st.teacherMode) {
+    return `<div class="sticker-card" style="background:var(--surface-container-low);">
+      <p class="kicker">Teacher-Controlled Challenge</p>
+      ${renderWeatherSVG(ch.target.id, 90)}
+      <strong>Ask students: "${ch.target.sentence}"</strong>
+      <div style="display:flex; gap:var(--space-sm);">
+        <button type="button" class="btn btn-positive" onclick="resolveBoardChallenge(true)">Answered Correctly (+1★)</button>
+        <button type="button" class="btn btn-soft" onclick="speak('${ch.target.label}')">Speak Clue</button>
+      </div>
+    </div>`;
+  }
+
+  if (ch.type === `say`) {
+    return `<div class="sticker-card">
+      <p class="kicker">Challenge F: Say It Aloud!</p>
+      ${renderWeatherSVG(ch.target.id, 90)}
+      <strong>"${ch.target.word} — ${ch.target.sentence}"</strong>
+      <div style="display:flex; gap:var(--space-sm); flex-wrap:wrap; justify-content:center;">
+        <button type="button" class="btn btn-soft" onclick="speakWeatherSentence('${ch.target.id}', true)">Hear Word</button>
+        <button type="button" class="btn btn-positive" onclick="resolveBoardChallenge(true)">I Said It! (+1★)</button>
+      </div>
+    </div>`;
+  }
+
+  if (ch.type === `missing`) {
+    if (!ch.missingHidden) {
+      return `<div class="sticker-card">
+        <p class="kicker">Challenge C: What's Missing? Memorize!</p>
+        <div style="display:flex; gap:var(--space-xs); flex-wrap:wrap; justify-content:center;">
+          ${ch.options.map(function (o) { return renderWeatherSVG(o.id, 62); }).join(``)}
+        </div>
+      </div>`;
+    }
+    return `<div class="sticker-card">
+      <p class="kicker">Challenge C: Which weather vanished?</p>
+      <div style="display:flex; gap:var(--space-xs); flex-wrap:wrap; justify-content:center;">
+        ${ch.options.filter(function (o) { return o.id !== ch.target.id; }).map(function (o) { return renderWeatherSVG(o.id, 52); }).join(``)}
+      </div>
+      <div style="display:flex; gap:var(--space-xs); flex-wrap:wrap; justify-content:center;">
+        ${ch.options.map(function (o) {
+          return `<button type="button" class="btn btn-secondary" onclick="resolveBoardChallenge(${o.id === ch.target.id})">${o.label}</button>`;
+        }).join(``)}
+      </div>
+    </div>`;
+  }
+
+  if (ch.type === `unscramble`) {
+    return `<div class="sticker-card">
+      <p class="kicker">Challenge E: Unscramble It!</p>
+      ${renderWeatherSVG(ch.target.id, 78)}
+      <strong style="letter-spacing:0.2em; font-size:1.3rem;">${ch.unscrambleAttempt || `____`}</strong>
+      <div style="display:flex; gap:var(--space-xs); flex-wrap:wrap; justify-content:center;">
+        ${ch.scrambled.map(function (letter, idx) {
+          return `<button type="button" class="btn btn-soft" style="min-width:44px; padding:var(--space-xs) var(--space-sm);" onclick="boardUnscrambleTap('${letter}', ${idx})">${letter}</button>`;
+        }).join(``)}
+      </div>
+    </div>`;
+  }
+
+  let label = `Challenge A: How's the weather?`;
+  if (ch.type === `listen`) label = `Challenge B: Listen and Guess!`;
+  if (ch.type === `wordpic`) label = `Challenge D: Match "${ch.target.word}"!`;
+  if (ch.type === `sentence`) label = `Challenge G: Complete "It's ______!"`;
+
+  return `<div class="sticker-card">
+    <p class="kicker">${label}</p>
+    ${ch.type === `listen`
+      ? `<button type="button" class="btn btn-primary" onclick="speak('${ch.target.label}')">Play Word</button>`
+      : (ch.type === `wordpic` ? `<strong>${ch.target.word}</strong>` : renderWeatherSVG(ch.target.id, 84))}
+    <div style="display:flex; gap:var(--space-xs); flex-wrap:wrap; justify-content:center;">
+      ${ch.options.map(function (o) {
+        return `<button type="button" class="btn btn-secondary" onclick="resolveBoardChallenge(${o.id === ch.target.id})">${ch.type === `sentence` ? o.sentence : o.label}</button>`;
+      }).join(``)}
+    </div>
+  </div>`;
+}
+
+function boardUnscrambleTap(letter, idx) {
+  const st = runtime.board;
+  if (!st || !st.challenge) return;
+  const ch = st.challenge;
+  ch.unscrambleAttempt += letter;
+  ch.scrambled.splice(idx, 1);
+  if (ch.unscrambleAttempt.length === ch.target.word.length) {
+    resolveBoardChallenge(ch.unscrambleAttempt === ch.target.word);
+  } else {
+    renderBoardGame(document.getElementById(`stage-container`));
+  }
+}
+
+function resolveBoardChallenge(isCorrect) {
+  const st = runtime.board;
+  if (!st || !st.challenge) return;
+  const activePlayers = st.players.slice(0, st.playerCount);
+  const p = activePlayers[st.turn % activePlayers.length];
+  if (isCorrect) {
+    p.stars += 1;
+    p.challenges += 1;
+    addStars(1);
+    playSfx(`success`);
+    speak(`Great job, ${p.name}!`);
+    if (st.challenge.extraAfter) {
+      st.log = `Awesome! ${p.name} earned 1 star! Here is the Rainy Tile extra challenge!`;
+      st.challenge = makeBoardChallenge(`normal`, false);
+      if (st.challenge.type === `missing`) {
+        setTimeout(function () {
+          if (runtime.board && runtime.board.challenge && runtime.board.challenge.type === `missing` && !runtime.board.challenge.missingHidden) {
+            runtime.board.challenge.missingHidden = true;
+            renderBoardGame(document.getElementById(`stage-container`));
+            if (window.lucide) window.lucide.createIcons();
+          }
+        }, 2200);
+      }
+    } else {
+      st.log = `Awesome! ${p.name} earned 1 star! Next player's turn.`;
+      st.challenge = null;
+      st.turn = (st.turn + 1) % st.playerCount;
+    }
+  } else {
+    playSfx(`tryagain`);
+    speak(`Almost! Try again!`);
+    st.log = `Try again! Or roll on the next turn.`;
+    if (st.challenge.type === `unscramble`) {
+      st.challenge.scrambled = shuffle(st.challenge.target.word.split(``));
+      st.challenge.unscrambleAttempt = ``;
+    }
+  }
+  renderBoardGame(document.getElementById(`stage-container`));
+  if (window.lucide) window.lucide.createIcons();
+}
+
+/* =========================================================================
+   7. BOOTSTRAP & SHIM INITIALIZATION
+   ========================================================================= */
+document.addEventListener(`keydown`, function (e) {
+  if (e.key === `ArrowRight` && document.activeElement.tagName !== `INPUT`) nextPage();
+  if (e.key === `ArrowLeft` && document.activeElement.tagName !== `INPUT`) prevPage();
+});
+
+async function initApp() {
+  try {
+    if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+      const saved = await window.notebookAppApi.getAppState();
+      if (saved && typeof saved === `object`) {
+        if (typeof saved.currentPage === `number` && saved.currentPage >= 0 && saved.currentPage < PAGES.length) {
+          appState.currentPage = saved.currentPage;
+        }
+        if (saved.level === `kindergarten` || saved.level === `elementary`) appState.level = saved.level;
+        if (typeof saved.muted === `boolean`) appState.muted = saved.muted;
+        if (typeof saved.ambientOn === `boolean`) appState.ambientOn = saved.ambientOn;
+        if (typeof saved.stars === `number`) appState.stars = saved.stars;
+        if (Array.isArray(saved.completedPages)) appState.completedPages = saved.completedPages;
+        if (Array.isArray(saved.discoveredWords)) appState.discoveredWords = saved.discoveredWords;
+        if (typeof saved.popBestScore === `number`) appState.popBestScore = saved.popBestScore;
+        if (typeof saved.storyBestChapter === `number`) appState.storyBestChapter = saved.storyBestChapter;
+      }
+    }
+  } catch (e) {}
+
+  updateChrome();
+  renderCurrentPage();
+  if (appState.ambientOn && !appState.muted) startAmbientLoop();
+
+  if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+    window.notebookAppApi.notifyAppReady();
+  }
+}
+
+initApp();
+</script>
+</body>
+</html>
+Menampilkan Weather_Adventure_Interactive_Learning_Media.html.
